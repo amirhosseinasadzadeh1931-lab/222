@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#123B66">
+<title>Rahjoo Language Academy | Modern Edition</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Vazirmatn:wght@400;600;700&display=swap">
+<style>
+:root{--bg:#65B9E8;--ink:#0d2c4f;--panel:#123B66;--pt:#f2f7fb;--mute:#a9c1d6;--ice:#C7D8E5;--lit:#C4B5FD;--halo:#7652B8;--line:rgba(199,216,229,.22);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0a2442;--ink:#e6f1fb}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0a2442;--ink:#e6f1fb}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;overflow-x:hidden;color:var(--ink);font-family:Vazirmatn,Georgia,serif;line-height:1.7;background:radial-gradient(900px 520px at 50% -8%,rgba(118,82,184,.55),transparent 70%) fixed,var(--bg)}
+h1,h2,.logo,.big{font-family:"Playfair Display",Vazirmatn,Georgia,serif}
+[dir=rtl] h1,[dir=rtl] h2,[dir=rtl] .logo,[dir=rtl] .big{font-family:Vazirmatn,serif}
+.wrap{max-width:1000px;margin:0 auto;padding:16px 16px 90px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:18px}
+.logo{font-weight:700;font-size:25px;display:flex;align-items:center;gap:6px}
+h1{font-size:clamp(30px,6vw,52px);line-height:1.15;margin:8px 0 6px;font-weight:700}
+h2{margin:0 0 12px;font-size:21px;font-weight:600;color:var(--pt)}
+.sub{opacity:.85;margin:0 0 18px;font-size:17px}
+.grid{display:grid;gap:14px}.g3{grid-template-columns:repeat(auto-fit,minmax(270px,1fr))}.g4{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.card{background:var(--panel);color:var(--pt);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:0 0 0 1px rgba(196,181,253,.12),0 8px 36px rgba(118,82,184,.5)}
+.card.y{border-top:3px solid var(--lit)}.card.t{border-top:3px solid #65B9E8}.card.k{border-top:3px solid var(--ice)}.card.v{border-top:3px solid var(--halo)}
+.big{font-size:34px;font-weight:700;line-height:1.2;display:block;color:var(--ice)}
+input,select{font:inherit;color:#0d2c4f;background:var(--ice);border:1px solid transparent;border-radius:8px;padding:6px 12px;width:100%;min-width:0}
+::placeholder{color:#58708a}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row>*{flex:1 1 140px}.row>.btn{flex:0 0 auto}
+:focus-visible{outline:3px solid var(--lit);outline-offset:2px}
+.btn{font:inherit;font-weight:600;background:var(--ice);color:#123B66;border:1px solid rgba(255,255,255,.45);border-radius:8px;padding:6px 18px;cursor:pointer;text-decoration:none;display:inline-block;text-align:center;transition:box-shadow .15s}
+.btn:hover{box-shadow:0 0 16px var(--lit)}
+.btn.alt{background:transparent;color:var(--ice);border-color:var(--ice)}.btn.g{background:#25d366;color:#0b3d1c}
+.btn.sm{padding:1px 12px;font-size:15px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 14px}
+.tab{font:inherit;font-weight:600;background:rgba(18,59,102,.6);color:var(--pt);border:1px solid var(--line);border-radius:8px;padding:3px 16px;cursor:pointer;white-space:nowrap}
+.tab[aria-selected=true]{background:var(--panel);border-color:var(--lit);box-shadow:0 0 16px var(--halo)}
+.item{display:grid;gap:8px;padding:12px 0;border-top:1px solid var(--line);align-items:center}.item:first-of-type{border-top:0}
+@media(min-width:700px){.item{grid-template-columns:1.2fr 1fr auto}}
+.name{font-weight:700;font-size:18px}
+.tag{display:inline-block;background:var(--halo);color:#fff;border-radius:99px;padding:0 10px;font-size:13px;margin-inline-start:6px}
+.bar{height:10px;border-radius:99px;background:rgba(255,255,255,.16);overflow:hidden}
+.bar span{display:block;height:100%;background:var(--lit)}.bar.m span{background:#65B9E8}
+.meta{display:flex;justify-content:space-between;gap:8px;font-size:14px;color:var(--mute)}
+.att{display:flex;gap:8px}
+.att button{font:inherit;font-weight:600;border:1px solid var(--ice);background:transparent;color:var(--ice);border-radius:8px;padding:2px 14px;cursor:pointer}
+.att .on.p{background:#7be0b0;color:#123B66;border-color:#7be0b0}.att .on.a{background:#ff9a9a;color:#123B66;border-color:#ff9a9a}
+.chip{font-size:13px;font-weight:700;padding:0 10px;border-radius:99px;color:#123B66}
+.ok{background:#7be0b0}.warn{background:#ffd666}.bad{background:#ff9a9a}
+.empty{text-align:center;color:var(--mute);padding:20px}
+.cred{direction:ltr;unicode-bidi:isolate;display:inline-block}
+svg{direction:ltr}svg text{fill:#f2f7fb;font-family:inherit;font-size:9px}
+.login{max-width:420px;margin:24px auto 0;position:relative}
+.bolt{position:absolute;width:84px;filter:drop-shadow(0 0 16px var(--halo));pointer-events:none}
+.b1{top:-26px;inset-inline-start:-64px;transform:rotate(-12deg)}.b2{bottom:30px;inset-inline-end:-58px;transform:rotate(14deg) scaleX(-1);width:64px}
+.adj{display:flex;gap:6px;flex:0 0 auto}.adj input{width:80px}.item .row{justify-content:flex-end}.item .row>*{flex:0 0 auto}
+.ds{display:flex;gap:6px;flex-wrap:wrap}.ds select{width:auto}
+.blks{display:flex;flex-wrap:wrap;gap:5px}.blk{display:inline-block;width:20px;height:20px;border-radius:5px}
+.lg{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin-top:12px}.lg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:5px;vertical-align:-1px}
+.dp{display:flex;gap:8px;flex-wrap:wrap}.dp label{display:flex;align-items:center;gap:6px;background:rgba(199,216,229,.14);border:1px solid var(--line);border-radius:8px;padding:2px 10px;cursor:pointer;font-size:14px}.dp input{width:auto}
+.cd{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;text-align:center}.cd div{background:rgba(255,255,255,.08);border:1px solid var(--line);border-radius:10px;padding:10px 2px}.cd b{display:block;font-size:30px;font-family:"Playfair Display",Vazirmatn,serif;color:var(--ice);line-height:1.2}.cd span{font-size:13px;color:var(--mute)}
+@media(max-width:480px){.cd b{font-size:20px}}
+.sws{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.sw{width:30px;height:30px;border-radius:50%;border:2px solid #fff;padding:0;cursor:pointer}
+input[type=color]{padding:0;height:36px;width:64px;cursor:pointer}
+.lockb{background:#ff9a9a;color:#123B66;border-radius:10px;padding:8px 14px;font-weight:600;margin-bottom:12px;text-align:center}
+.toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--panel);color:var(--pt);border:1px solid var(--lit);padding:6px 20px;border-radius:99px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s;box-shadow:0 0 18px var(--halo)}
+.toast.show{opacity:1}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* Rahjoo Modern Edition — restored brand palette */
+:root{
+ --bg:#65B9E8;--ink:#0d2c4f;--panel:#123B66;--pt:#f7fbff;--mute:#b8cde0;
+ --ice:#C7D8E5;--lit:#C4B5FD;--halo:#7652B8;--line:rgba(199,216,229,.24);
+ --surface:rgba(18,59,102,.94);--shadow:0 18px 48px rgba(10,39,70,.18);
+ color-scheme:light;
+}
+:root[data-theme="dark"]{--bg:#0a2442;--ink:#e6f1fb;--panel:#123B66;--pt:#f7fbff;--mute:#b8cde0;--surface:rgba(18,59,102,.96);color-scheme:dark}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a2442;--ink:#e6f1fb;--surface:rgba(18,59,102,.96);color-scheme:dark}}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{min-height:100vh;background:radial-gradient(850px 420px at 8% -8%,rgba(196,181,253,.55),transparent 65%),radial-gradient(900px 520px at 100% 12%,rgba(255,255,255,.32),transparent 62%),linear-gradient(145deg,var(--bg),#d9effb 130%);color:var(--ink);font-family:Vazirmatn,system-ui,sans-serif;line-height:1.75}
+:root[data-theme="dark"] body{background:radial-gradient(900px 500px at 8% -8%,rgba(118,82,184,.28),transparent 65%),linear-gradient(145deg,#071a30,#0a2442 72%)}
+.wrap{max-width:1180px;margin:0 auto;padding:22px 22px 96px}
+.top{position:sticky;top:10px;z-index:20;margin:0 0 26px;padding:12px 16px;border:1px solid rgba(255,255,255,.48);border-radius:20px;background:rgba(18,59,102,.91);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 12px 32px rgba(10,39,70,.2);color:#f7fbff}
+.logo{font-family:Vazirmatn,system-ui,sans-serif;font-size:20px;font-weight:800;letter-spacing:-.3px;color:#fff}
+h1{font-family:Vazirmatn,system-ui,sans-serif;font-size:clamp(27px,4vw,38px);font-weight:800;letter-spacing:-.7px;color:var(--ink);margin:8px 0 12px}
+h2{font-family:Vazirmatn,system-ui,sans-serif;font-size:18px;font-weight:750;letter-spacing:-.2px;color:#fff}
+.sub{color:inherit;opacity:.78;font-size:15px}
+.grid{gap:18px}.g3{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}.g4{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.card{position:relative;overflow:hidden;background:linear-gradient(145deg,rgba(18,59,102,.98),rgba(14,47,82,.98));color:var(--pt);border:1px solid rgba(199,216,229,.25);border-radius:20px;padding:22px;box-shadow:var(--shadow);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.card:hover{transform:translateY(-2px);box-shadow:0 22px 54px rgba(10,39,70,.24);border-color:rgba(196,181,253,.58)}
+.card.y,.card.t,.card.k,.card.v{border-top:0}
+.card.y:before,.card.t:before,.card.k:before,.card.v:before{content:"";position:absolute;inset:0 0 auto;height:4px;background:var(--lit)}
+.card.t:before{background:#65B9E8}.card.k:before{background:var(--ice)}.card.v:before{background:#9b83e6}
+.big{font-family:Vazirmatn,system-ui,sans-serif;font-size:clamp(27px,3vw,35px);font-weight:800;color:#fff;letter-spacing:-.7px}
+input,select,textarea{font:inherit;color:#123B66;background:#f4f9fd;border:1px solid #d4e4ef;border-radius:12px;padding:10px 13px;min-height:44px;box-shadow:inset 0 1px 2px rgba(18,59,102,.04);transition:border-color .18s,box-shadow .18s}
+input:focus,select:focus,textarea:focus{border-color:#7652B8;box-shadow:0 0 0 3px rgba(196,181,253,.35);outline:0}
+::placeholder{color:#718ba2}
+.btn{font:inherit;font-weight:750;background:var(--ice);color:#123B66;border:1px solid rgba(255,255,255,.62);border-radius:12px;padding:9px 17px;cursor:pointer;transition:transform .18s,box-shadow .18s,background .18s;box-shadow:0 5px 14px rgba(5,27,49,.12)}
+.btn:hover{transform:translateY(-1px);box-shadow:0 9px 20px rgba(5,27,49,.18);background:#e1edf5}
+.btn:active{transform:translateY(0)}.btn.alt{background:transparent;color:var(--ice);border-color:rgba(199,216,229,.6);box-shadow:none}.btn.alt:hover{background:rgba(199,216,229,.12)}
+.btn.g{background:#b7f0d0;color:#124a32}.btn.sm{padding:5px 12px;border-radius:10px;font-size:13px;min-height:34px}
+.tabs{gap:9px;padding:5px 2px 17px;scrollbar-width:thin}
+.tab{font:inherit;font-weight:700;background:rgba(18,59,102,.78);color:#eaf4fb;border:1px solid rgba(199,216,229,.25);border-radius:12px;padding:8px 16px;transition:all .18s}
+.tab:hover{border-color:var(--lit);background:#194b7b}.tab[aria-selected=true]{background:#fff;color:#123B66;border-color:#fff;box-shadow:0 7px 18px rgba(18,59,102,.16)}
+.item{gap:12px;padding:14px 0;border-top-color:rgba(199,216,229,.2)}
+.name{font-size:16px;font-weight:750}.meta{color:var(--mute);font-size:13px}
+.tag{background:rgba(196,181,253,.2);border:1px solid rgba(196,181,253,.4);color:#e8ddff;padding:2px 10px}
+.bar{height:9px;background:rgba(255,255,255,.14);border-radius:99px}.bar span{background:linear-gradient(90deg,#C4B5FD,#e4d9ff);border-radius:99px}.bar.m span{background:linear-gradient(90deg,#65B9E8,#c7eaff)}
+.chip{padding:3px 10px;border-radius:99px}.empty{color:#c5d7e6;padding:26px}
+.att button{border-radius:10px;padding:5px 14px}.login{max-width:470px;margin:clamp(35px,8vh,90px) auto 0}.login>.card{padding:26px}.login h1{font-size:clamp(28px,5vw,40px);text-align:center}.login .sub{text-align:center;color:var(--ink)}
+.bolt{opacity:.8;filter:drop-shadow(0 7px 16px rgba(118,82,184,.28))}
+.toast{z-index:50;background:#123B66;color:#fff;border:1px solid #C4B5FD;border-radius:14px;padding:10px 20px;box-shadow:0 14px 34px rgba(10,39,70,.25)}
+.lockb{border-radius:12px}
+:focus-visible{outline:3px solid #C4B5FD;outline-offset:3px}
+@media(max-width:680px){.wrap{padding:12px 12px 80px}.top{top:6px;padding:10px 12px;border-radius:16px;margin-bottom:18px}.logo{font-size:16px}.card{padding:17px;border-radius:16px}.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.btn{padding:8px 12px}.tabs{margin-inline:-2px}.login{margin-top:28px}}
+@media(max-width:390px){.g4{grid-template-columns:1fr 1fr}.big{font-size:24px}.card{padding:14px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+
+/* Student and staff personal color themes */
+:root{--user-bg:initial;--user-panel:initial;--user-button:initial;--user-accent:initial;--user-text:initial}
+body{background-color:var(--user-bg,var(--bg))}
+.top{background:color-mix(in srgb,var(--user-panel,#123B66) 92%,transparent);}
+.card{background:linear-gradient(145deg,color-mix(in srgb,var(--user-panel,#123B66) 98%,white 2%),color-mix(in srgb,var(--user-panel,#123B66) 88%,black 12%));color:var(--user-text,var(--pt));}
+.card h2,.card .big,.card .name{color:var(--user-text,var(--pt))}
+.btn:not(.alt):not(.g){background:var(--user-button,var(--ice));border-color:color-mix(in srgb,var(--user-button,var(--ice)) 75%,white);color:${'var(--user-panel,#123B66)'};}
+.tab[aria-selected=true]{background:var(--user-button,#fff);border-color:var(--user-button,#fff);color:var(--user-panel,#123B66)}
+.tab:hover,.tab[aria-selected=true]{box-shadow:0 7px 18px color-mix(in srgb,var(--user-accent,#C4B5FD) 35%,transparent)}
+input:focus,select:focus,textarea:focus{border-color:var(--user-accent,#7652B8);box-shadow:0 0 0 3px color-mix(in srgb,var(--user-accent,#C4B5FD) 35%,transparent)}
+.tag,.toast{border-color:var(--user-accent,#C4B5FD)}
+.color-setting{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 12px;border:1px solid var(--line);border-radius:12px;color:var(--user-text,var(--pt));background:rgba(255,255,255,.06)}
+.color-setting input[type=color]{flex:0 0 58px;width:58px;height:38px}
+
+/* Ambient random English-letter motion: always contrasts with the active theme */
+:root{--letter-ink:#24466a;--letter-glow:rgba(36,70,106,.35)}
+:root[data-theme="light"]{--letter-ink:#24466a;--letter-glow:rgba(36,70,106,.35)}
+:root[data-theme="dark"]{--letter-ink:#e5efff;--letter-glow:rgba(196,181,253,.48)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--letter-ink:#e5efff;--letter-glow:rgba(196,181,253,.48)}}
+.letter-field{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0;isolation:isolate}
+.wrap{position:relative;z-index:1}
+.letter-float{position:absolute;left:var(--x);top:var(--y);font-family:Georgia,serif;font-weight:700;font-size:var(--size);line-height:1;color:var(--letter-ink);opacity:var(--alpha);text-shadow:0 0 14px var(--letter-glow);will-change:transform;animation:letter-drift var(--duration) ease-in-out var(--delay) infinite alternate}
+@keyframes letter-drift{0%{transform:translate3d(0,0,0) rotate(var(--r1))}100%{transform:translate3d(var(--dx),var(--dy),0) rotate(var(--r2))}}
+@media(prefers-reduced-motion:reduce){.letter-float{animation:none!important;opacity:.12}}
+
+
+textarea{font:inherit;color:#123B66;background:#f4f9fd;border:1px solid #d4e4ef;border-radius:12px;padding:12px 14px;min-height:110px;line-height:1.8}
+textarea:focus{border-color:#7652B8;box-shadow:0 0 0 3px rgba(196,181,253,.35);outline:0}
+#main .item .row{align-items:center}
+@media(max-width:680px){#main .item{grid-template-columns:1fr!important}#main .item .row{justify-content:flex-start}}
+</style>
+</head>
+<body>
+<div class="letter-field" id="letterField" aria-hidden="true"></div>
+<div class="wrap">
+<div class="top" id="top"></div>
+<main id="main"></main>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const KEY='rahjoo-v2',DAYS=['Saturday','Sunday','Monday','Tuesday','Wednesday','Thursday','Friday'],PIN='1234';
+const $=id=>document.getElementById(id),esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const uid=()=>Math.random().toString(36).slice(2,9),today=()=>new Date().toISOString().slice(0,10);
+const money=n=>Math.round(n).toLocaleString('en-US')+' Toman';
+const mkey=i=>{const d=new Date(new Date().getFullYear(),new Date().getMonth()-i,1);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')};
+function seed(){
+  const T=[['Sara','Saturday','17:00','A1'],['Daniel','Sunday','18:30','A2'],['Leila','Monday','16:00','B1'],['Kamran','Tuesday','19:00','B2'],['Nigar','Wednesday','17:30','IELTS'],['Reza','Thursday','10:00','C1'],['Aysel','Friday','11:30','Kids'],['Omid','Saturday','19:00','B1'],['Farid','Monday','18:30','A2'],['Mina','Wednesday','15:00','Conversation'],['Sara','Monday','17:00','A2'],['Sara','Saturday','15:30','Kids'],['Daniel','Tuesday','17:00','B1'],['Leila','Sunday','16:00','A1']];
+  const classes=T.map(t=>({id:uid(),teacher:t[0],day:t[1],time:t[2],level:t[3]}));
+  const N=['Ali Rezaei','Sara Ahmadi','Maryam Karimi','Nihad Aliyev','Leyla Hasanova','Parsa Moradi','Aylin Mammadova','Reza Tavakoli','Zahra Hosseini','Elnur Guliyev','Nasrin Safavi','Kian Jafari','Gunel Ismayilova','Omid Rahimi'];
+  const students=N.map((n,i)=>{const fee=2500000+(i%4)*500000,att={};
+    for(let m=1;m<=4;m++){att[mkey(m)+'-05']=(i+m)%5?'p':'a';att[mkey(m)+'-19']=(i*m)%7?'p':'a'}
+    if(i%5===0)att[today()]='a';if(i%5===1)att[today()]='p';const pays=[];if(i%3===0){pays.push({d:mkey(3)+'-10',amt:fee/2},{d:mkey(1)+'-10',amt:fee/2})}else if(i%3===1)pays.push({d:mkey(2)+'-10',amt:fee/2});
+    return{id:uid(),name:n,phone:'99450'+String(1000000+i*7919).slice(0,7),cid:classes[i%14].id,user:'st'+(i+1),pw:String(4000+i*13),total:12+(i%3)*2,fee,att,pays,joined:mkey(5-(i%6))+'-02'}});
+  return{classes,students,auth:{boss:{u:'boss',p:'1111'},admin:{u:'admin',p:'2222'}}}
+}
+let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S||!S.classes||!S.auth)S=seed();
+if(!S.teachers)S.teachers=[...new Set(S.classes.map(c=>c.teacher))].map((n,i)=>({name:n,user:'t'+(i+1),pw:String(5000+i*17)}));
+if(!S.archive)S.archive=[];
+S.classes.forEach(c=>{if(!c.days)c.days=[c.day]});
+if(!S.auth.amir)S.auth.amir={u:'amir',p:'2012'};
+if(!S.lic)S.lic={expires:Date.now()+30*864e5,locked:false};
+if(!S.prefs)S.prefs={};
+if(!S.msgs)S.msgs=[];
+if(!S.payc)S.payc={bank:'',card:'',holder:'',sheba:'',note:'',test:false};
+if(!S.claims)S.claims=[];
+if(!S.alerts)S.alerts=[];
+S.students.forEach(s=>{if(!s.joined)s.joined=Object.keys(s.att).sort()[0]||today()});
+function ensureT(n){if(!S.teachers.some(t=>t.name===n))S.teachers.push({name:n,user:'t'+uid().slice(0,3),pw:String(1000+Math.floor(Math.random()*9000))})}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let V={role:null,cid:null,sid:null,tab:'ov',date:today()};
+const cls=id=>S.classes.find(c=>c.id===id)||{teacher:'—',day:'—',time:'',level:''};
+const lbl=c=>`${c.teacher} · ${(c.days||[c.day]).join(' / ')} ${c.time}`;
+const pres=s=>Object.values(s.att).filter(v=>v==='p').length,paid=s=>s.pays.reduce((a,p)=>a+p.amt,0);
+const pct=(a,b)=>b?Math.min(100,Math.round(a/b*100)):0;
+const toast=m=>{$('toast').textContent=tt(m);$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),1600)};
+const opts=(arr,f,sel)=>arr.map(x=>`<option value="${f(x)[0]}" ${f(x)[0]===sel?'selected':''}>${esc(f(x)[1])}</option>`).join('');
+
+let L='en';try{L=localStorage.getItem('rahjoo-lang')||'en'}catch(e){}
+const FA={"Compose message": "نوشتن پیام", "Instant delivery inside Rahjoo": "ارسال فوری در رهجو", "Recipients available": "گیرندگان در دسترس", "Messages in history": "پیام‌های ثبت‌شده", "Unread student messages": "پیام‌های خوانده‌نشده", "Recent messages": "پیام‌های اخیر", "Choose a template (optional)": "انتخاب متن آماده (اختیاری)", "Welcome / registration": "خوشامدگویی / ثبت‌نام", "Class reminder": "یادآوری کلاس", "Absence follow-up": "پیگیری غیبت", "Tuition reminder": "یادآوری شهریه", "Progress update": "گزارش پیشرفت", "Holiday / schedule notice": "تعطیلی / تغییر برنامه", "General": "عمومی", "Attendance": "حضور و غیاب", "Tuition": "شهریه", "Progress": "پیشرفت", "Announcement": "اطلاعیه", "Normal priority": "اولویت عادی", "Important": "مهم", "Message subject": "موضوع پیام", "Write a clear message for your students...": "پیام روشنی برای زبان‌آموزان بنویس...", "Maximum 1,200 characters · saved in this browser": "حداکثر ۱۲۰۰ نویسه · در همین مرورگر ذخیره می‌شود", "Send message": "ارسال پیام", "Message history": "تاریخچه پیام‌ها", "Search messages or students": "جستجوی پیام یا زبان‌آموز", "Sent": "ارسال‌شده", "Read": "خوانده‌شده", "Unread": "خوانده‌نشده", "Delete": "حذف", "Delete message?": "این پیام حذف شود؟", "Select a class": "یک کلاس انتخاب کن", "Select a student": "یک زبان‌آموز انتخاب کن", "All students": "همه زبان‌آموزان", "in my classes": "کلاس‌های من", "Choose class": "انتخاب کلاس", "Choose student": "انتخاب زبان‌آموز", "Write a subject first": "اول موضوع پیام را بنویس", "Write a message first": "متن پیام را بنویس", "Message sent": "پیام با موفقیت ارسال شد", "No recipients found": "گیرنده‌ای پیدا نشد", "Message": "پیام", "From:": "از:", "Online payment is not set up yet. Please pay at the secretary.": "پرداخت آنلاین هنوز راه‌اندازی نشده. لطفاً به منشی مراجعه کن.", "Online payment": "پرداخت آنلاین", "Bank name": "نام بانک", "Card number is not valid": "شماره کارت معتبر نیست", "Card number": "شماره کارت", "Card holder name": "نام صاحب کارت", "Sheba (IR…)": "شبا (IR…)", "Sheba number": "شماره شبا", "Sheba must be IR followed by 24 digits": "شبا باید IR و بعد ۲۴ رقم باشه", "Note for students (optional)": "یادداشت برای زبان‌آموزان (اختیاری)", "Note": "یادداشت", "Students see these details in their Pay tab. Enter only the school’s own receiving account.": "زبان‌آموزان این مشخصات رو توی تب پرداخت می‌بینن. فقط حساب دریافت خود آموزشگاه رو وارد کن.", "Test gateway is off": "درگاه آزمایشی خاموشه", "Test gateway": "درگاه آزمایشی", "Enabled": "فعال", "Disabled": "غیرفعال", "Demo only: it credits students without real money. Keep it off.": "فقط آزمایشی: بدون پول واقعی به زبان‌آموز اعتبار می‌ده. خاموش نگهش دار.", "Turn on": "روشن کن", "Turn off": "خاموش کن", "Warnings": "هشدارها", "Tracking number already used": "شماره پیگیری تکراری", "No warnings.": "هشداری نیست.", "Clear": "پاک کردن", "Saved": "ذخیره شد", "Card-to-card transfer": "کارت‌به‌کارت", "Bank": "بانک", "Holder": "صاحب حساب", "Sheba": "شبا", "Copy failed": "کپی نشد", "Copied": "کپی شد", "Copy": "کپی", "I have paid": "پرداخت کردم", "Tracking number": "شماره پیگیری", "Last 4 digits of your card": "۴ رقم آخر کارتت", "Transfer date": "تاریخ واریز", "Send for verification": "ارسال برای تأیید", "A receipt photo alone is not accepted. Staff check the tracking number against the bank statement.": "فقط عکس فیش قبول نیست. منشی شماره پیگیری رو با صورت‌حساب بانک چک می‌کنه.", "My payment requests": "درخواست‌های پرداخت من", "Verify card payments": "تأیید پرداخت‌های کارتی", "No payment requests yet.": "هنوز درخواستی نیست.", "Approved": "تأییدشده", "Rejected": "ردشده", "Approve": "تأیید", "Reject": "رد", "Payment approved": "پرداخت تأیید شد", "Payment rejected": "پرداخت رد شد", "Enter the tracking number": "شماره پیگیری رو وارد کن", "Enter the last 4 digits of your card": "۴ رقم آخر کارتت رو وارد کن", "Pick the transfer time": "ساعت واریز رو انتخاب کن", "The date cannot be in the future": "تاریخ نمی‌تونه آینده باشه", "This tracking number was already used": "این شماره پیگیری قبلاً استفاده شده", "Sent for verification": "برای تأیید ارسال شد", "Card transfer": "کارت‌به‌کارت (واریز)", "Pending approval": "در انتظار تأیید", "Too many pending requests for this amount": "درخواست‌های در انتظار از شهریه‌ی باقی‌مانده بیشتره","Pay online": "پرداخت آنلاین", "Messages": "پیام‌ها", "Go to payment": "رفتن به صفحه‌ی پرداخت", "Test gateway: no real money moves.": "درگاه آزمایشی: هیچ پولی واقعاً جابه‌جا نمی‌شه.", "Merchant": "پذیرنده", "Order number": "شماره سفارش", "Amount to pay": "مبلغ پرداخت", "Successful payment (test)": "پرداخت موفق (آزمایشی)", "Cancel payment (test)": "انصراف از پرداخت (آزمایشی)", "Payment cancelled": "پرداخت لغو شد", "Amount is more than the remaining tuition": "مبلغ از شهریه‌ی باقی‌مانده بیشتره", "Online payments": "پرداخت‌های آنلاین", "Pending": "در انتظار ثبت", "Registered": "ثبت‌شده", "Register": "ثبت", "Marked as registered": "ثبت شد", "Reference": "شماره پیگیری", "Receipt": "رسید", "Back to my panel": "بازگشت به پنل من", "No messages yet.": "هنوز پیامی نیست.", "No online payments yet.": "هنوز پرداخت آنلاینی نیست.", "You are registered": "ثبت‌نام شما انجام شد", "New term": "ترم جدید", "Online": "آنلاین", "Nothing to pay.": "چیزی برای پرداخت نیست.","Session chart": "نمودار جلسه‌ها", "Attended": "حاضر", "Settings": "تنظیمات", "My account": "حساب من", "Current password is wrong": "رمز فعلی اشتباهه", "Current password": "رمز فعلی", "New password": "رمز جدید", "Background color": "رنگ پس‌زمینه", "Reset": "بازنشانی", "Username is too short": "نام کاربری خیلی کوتاهه", "This username is already taken": "این نام کاربری قبلاً گرفته شده", "Account updated": "حساب به‌روز شد", "Credit": "اعتبار", "Months": "ماه", "Days from now": "چند روز دیگه", "Days": "روز", "Hours": "ساعت", "Minutes": "دقیقه", "Seconds": "ثانیه", "Ends": "پایان", "All panels lock when the countdown reaches zero.": "وقتی شمارش معکوس تموم بشه همه‌ی پنل‌ها قفل می‌شن.", "This system is locked. Please renew the subscription.": "این سیستم قفله. لطفاً اشتراک رو تمدید کنید.", "The system is locked. Please renew.": "سیستم قفله. لطفاً تمدید کنید.", "Locked by the owner": "قفل‌شده توسط مالک", "Locked": "قفل", "Active": "فعال", "License": "لایسنس", "Set the lock date": "تنظیم زمان قفل", "Add or remove days (e.g. 30 or -5)": "اضافه یا کم کردن روز (مثلاً 30 یا -5)", "Set": "تنظیم", "Renew +30 days": "تمدید +30 روز", "Unlock now": "باز کردن قفل", "Lock now": "قفل کن", "Enter days or hours": "روز یا ساعت وارد کن", "Lock date set": "زمان قفل تنظیم شد", "Renewed": "تمدید شد", "Lock changed": "وضعیت قفل عوض شد", "Payments received": "پرداخت‌های دریافتی", "Total": "جمع", " payments": " پرداخت", "No payments on this date.": "این روز پرداختی نبوده.", "Add teacher or class": "افزودن مدرس یا کلاس", "Class days": "روزهای کلاس", "Teacher added": "مدرس اضافه شد", "Teacher already exists": "این مدرس از قبل هست", "Pick the class time": "ساعت کلاس رو انتخاب کن", "Pick at least one day": "حداقل یه روز انتخاب کن",'Add student':'افزودن زبان‌آموز','New class':'کلاس جدید','My classes':'کلاس‌های من','Create a class first.':'اول یه کلاس بساز.','Archive':'بایگانی','The archive is empty.':'بایگانی خالیه.','Search student by name':'جستجوی زبان‌آموز با نام','No students found.':'زبان‌آموزی پیدا نشد.','Remaining':'باقی‌مانده','No tuition set':'شهریه ثبت نشده','Set tuition':'ثبت شهریه','Tuition saved':'شهریه ذخیره شد','Not marked':'ثبت نشده','Absent on this date':'غایب‌های این روز','Nobody is absent on this date.':'این روز کسی غایب نیست.','WhatsApp':'واتساپ','Day':'روز','Month':'ماه','Year':'سال','Time':'ساعت','New students per month':'زبان‌آموز جدید هر ماه','Income per month':'درآمد هر ماه','vs previous month':'نسبت به ماه قبل','Move this student to the archive?':'این زبان‌آموز به بایگانی بره؟','Moved to archive':'به بایگانی رفت','Student restored':'زبان‌آموز برگشت','Restore':'بازگردانی','Delete forever? This cannot be undone.':'برای همیشه حذف بشه؟ قابل بازگشت نیست.','Delete forever':'حذف همیشگی','Deleted':'حذف‌شده','Student logins':'ورود زبان‌آموزان','Apply':'اعمال','Add or remove sessions':'افزودن یا کم کردن جلسه','Enter a number, e.g. 2 or -1':'یه عدد وارد کن، مثلاً 2 یا -1','Sessions added':'جلسه اضافه شد','Sessions removed':'جلسه کم شد','Teacher panel':'پنل مدرس','Teacher logins':'ورود مدرس‌ها','No classes for this teacher yet.':'هنوز کلاسی برای این مدرس نیست.','No students in this class yet.':'هنوز زبان‌آموزی توی این کلاس نیست.','Date':'تاریخ','Rahjoo Language Academy':'آموزشگاه زبان رهجو','Rahjoo Academy':'آکادمی رهجو','Sign in':'ورود','Username':'نام کاربری','Password updated':'رمز تغییر کرد','Password is too short':'رمز خیلی کوتاهه','Password':'رمز عبور','Demo logins':'ورودهای نمونه','Wrong username or password':'نام کاربری یا رمز اشتباهه','Manager panel':'پنل مدیر','Secretary panel':'پنل منشی','Boss':'مدیر','Accounts':'حساب‌ها','Account passwords':'رمز حساب‌ها','Save':'ذخیره','Student logins are listed on the Students tab.':'ورود زبان‌آموزان توی تب زبان‌آموزان هست.','No students in this class yet. Add them from the Students tab.':'هنوز زبان‌آموزی توی این کلاس نیست. از تب زبان‌آموزان اضافه کن.','Welcome to Rahjoo 👋':'به رهجو خوش اومدی 👋','Attendance, sessions and tuition for every class, all in one place.':'حضور و غیاب، جلسات و شهریه‌ی همه‌ی کلاس‌ها، یک‌جا.','I’m a teacher':'من مدرسم','I’m a student':'من زبان‌آموزم','Admin PIN':'پین مدیر','Admin':'منشی','Open my class':'ورود به کلاسم','See my panel':'پنل من','Enter dashboard':'ورود به داشبورد','PIN (demo: 1234)':'پین (نمونه: 1234)','Teacher name':'نام مدرس','Student name':'نام زبان‌آموز','Class day and time':'روز و ساعت کلاس','Toggle theme':'تغییر پوسته','Log out':'خروج','Rahjoo':'رهجو',' Academy':' آکادمی','Attendance':'حضور و غیاب','Present':'حاضر','Absent':'غایب','Mark all present':'همه حاضر','No students in this class yet. The admin can add them.':'هنوز زبان‌آموزی توی این کلاس نیست. مدیر می‌تونه اضافه کنه.',' sessions left':' جلسه مانده',' left':' مانده',' attended':' جلسه حاضر',' paid':' پرداخت‌شده',' total':' کل',' of ':' از ',' at ':' ساعت ',' sessions':' جلسه','+4 sessions':'+۴ جلسه','Sessions':'جلسات','Tuition':'شهریه','Paid in full':'تسویه کامل','Partly paid':'پرداخت ناقص','Unpaid':'پرداخت‌نشده','Recent classes':'جلسات اخیر','Nothing yet':'هنوز چیزی نیست','Overview':'نمای کلی','Schedule':'برنامه کلاس‌ها','Students':'زبان‌آموزان','Payments':'پرداخت‌ها','Teachers':'مدرس‌ها','Collected':'دریافتی','Still owed':'باقی‌مانده','Monthly income':'درآمد ماهانه','Monthly attendance rate':'نرخ حضور ماهانه','(k Toman)':'(هزار تومان)','Toman':'تومان','Amount':'مبلغ','Add a class':'افزودن کلاس','Add a student':'افزودن زبان‌آموز','Weekly schedule':'برنامه‌ی هفتگی','All students':'همه‌ی زبان‌آموزان','Add':'افزودن','Remove':'حذف','Delete this student?':'این زبان‌آموز حذف بشه؟','Delete':'حذف','Level':'سطح','Full name':'نام و نام خانوادگی','WhatsApp number (with country code)':'شماره‌ی واتساپ (با کد کشور)','Record payment':'ثبت پرداخت','WhatsApp reminder':'یادآور واتساپ','Kids':'کودکان','Conversation':'مکالمه','Saturday':'شنبه','Sunday':'یکشنبه','Monday':'دوشنبه','Tuesday':'سه‌شنبه','Wednesday':'چهارشنبه','Thursday':'پنجشنبه','Friday':'جمعه','Wrong PIN. Demo PIN is 1234':'پین اشتباهه. پین نمونه 1234 است','All marked present':'همه حاضر شدن','Enter a teacher name':'نام مدرس رو وارد کن','Class added':'کلاس اضافه شد','Move this class’s students first':'اول زبان‌آموزان این کلاس رو جابه‌جا کن','Name and sessions are required':'نام و تعداد جلسات لازمه','Student added':'زبان‌آموز اضافه شد','4 sessions added':'۴ جلسه اضافه شد','Enter a valid amount':'مبلغ معتبر وارد کن','Payment recorded':'پرداخت ثبت شد'};
+const KEYS=Object.keys(FA).sort((a,b)=>b.length-a.length);
+const fd=s=>s.replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+function tt(s){if(L!=='fa')return s;let o=s;for(const k of KEYS)if(o.includes(k))o=o.split(k).join(FA[k]);return fd(o.replace(/(\d)k\b/g,'$1 هزار').replace(/(\d),(?=\d)/g,'$1٬'))}
+function tr(root){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),a=[];let n;while(n=w.nextNode())a.push(n);a.forEach(n=>{if(n.nodeValue.trim()&&!n.parentElement.closest('.cred'))n.nodeValue=tt(n.nodeValue)});root.querySelectorAll('[placeholder],[aria-label]').forEach(e=>['placeholder','aria-label'].forEach(k=>{if(e.hasAttribute(k))e.setAttribute(k,tt(e.getAttribute(k)))}))}
+function applyLang(){const r=document.documentElement;r.lang=L;r.dir=L==='fa'?'rtl':'ltr';if(L==='fa'){tr($('top'));tr($('main'))}}
+function g2j(gy,gm,gd){const t=[0,31,59,90,120,151,181,212,243,273,304,334];let jy=gy<=1600?0:979;gy-=gy<=1600?621:1600;const g2=gm>2?gy+1:gy;let d=365*gy+Math.floor((g2+3)/4)-Math.floor((g2+99)/100)+Math.floor((g2+399)/400)-80+gd+t[gm-1];jy+=33*Math.floor(d/12053);d%=12053;jy+=4*Math.floor(d/1461);d%=1461;if(d>365){jy+=Math.floor((d-1)/365);d=(d-1)%365}const jm=d<186?1+Math.floor(d/31):7+Math.floor((d-186)/30),jd=1+(d<186?d%31:(d-186)%30);return[jy,jm,jd]}
+function j2g(jy,jm,jd){let gy=jy<=979?621:1600;jy-=jy<=979?0:979;let d=365*jy+Math.floor(jy/33)*8+Math.floor(((jy%33)+3)/4)+78+jd+(jm<7?(jm-1)*31:(jm-7)*30+186);gy+=400*Math.floor(d/146097);d%=146097;if(d>36524){gy+=100*Math.floor(--d/36524);d%=36524;if(d>=365)d++}gy+=4*Math.floor(d/1461);d%=1461;if(d>365){gy+=Math.floor((d-1)/365);d=(d-1)%365}let gd=d+1;const m=[0,31,(gy%4==0&&gy%100!=0)||gy%400==0?29:28,31,30,31,30,31,31,30,31,30,31];let gm=0;for(;gm<13&&gd>m[gm];gm++)gd-=m[gm];return[gy,gm,gd]}
+const MFA=['فروردین','اردیبهشت','خرداد','تیر','مرداد','شهریور','مهر','آبان','آذر','دی','بهمن','اسفند'],MEN=['Farvardin','Ordibehesht','Khordad','Tir','Mordad','Shahrivar','Mehr','Aban','Azar','Dey','Bahman','Esfand'];
+const mn=m=>(L==='fa'?MFA:MEN)[m-1];
+const P=iso=>iso.split('-').map(Number),J=iso=>{const q=P(iso);return g2j(q[0],q[1],q[2])};
+const jd=iso=>{const j=J(iso);return `${j[2]} ${mn(j[1])} ${j[0]}`};
+const jmk=iso=>{const j=J(iso);return j[0]*12+j[1]-1};
+const pad=n=>String(n).padStart(2,'0');
+const DAYJS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const wd=iso=>DAYJS[new Date(iso+'T12:00:00').getDay()],dl=iso=>`${wd(iso)} · ${jd(iso)}`;
+const enD=x=>String(x).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d));
+const readM=id=>+enD($(id).value).replace(/\D/g,'')||0;
+const dstr=c=>(c.days||[c.day]).join(' / '),dIdx=c=>Math.min(...(c.days||[c.day]).map(d=>DAYS.indexOf(d)));
+const nowT=()=>new Date().toTimeString().slice(0,5);
+function dateSel(){
+  const j=J(V.date),ys=[j[0]-1,j[0],j[0]+1],sel=(k,v)=>k===v?'selected':'';
+  return `<div><div class="ds"><select id="jd" aria-label="Day">${Array.from({length:31},(_,i)=>`<option value="${i+1}" ${sel(i+1,j[2])}>${i+1}</option>`).join('')}</select><select id="jm" aria-label="Month">${MEN.map((_,i)=>`<option value="${i+1}" ${sel(i+1,j[1])}>${mn(i+1)}</option>`).join('')}</select><select id="jy" aria-label="Year">${ys.map(k=>`<option value="${k}" ${sel(k,j[0])}>${k}</option>`).join('')}</select></div><div class="meta" style="margin-top:4px"><b>${dl(V.date)}</b></div></div>`;
+}
+const BOLT='<svg class="bolt b1" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6z" fill="#C4B5FD" stroke="#7652B8" stroke-width=".6" stroke-linejoin="round"/></svg>';
+const isLocked=()=>S.lic.locked||Date.now()>=S.lic.expires;
+const outV=()=>({role:null,cid:null,sid:null,tab:'ov',date:today(),q:''});
+function login(){
+  return `<div class="login"><h1 style="text-align:center">Rahjoo Language Academy</h1><p class="sub" style="text-align:center">Attendance, sessions and tuition for every class, all in one place.</p>${BOLT}${BOLT.replace('b1','b2')}
+  ${isLocked()?'<div class="lockb">This system is locked. Please renew the subscription.</div>':''}
+  <div class="card"><h2>Sign in</h2><div class="grid"><input id="lu" autocomplete="username" placeholder="Username" aria-label="Username"><input id="lp" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"><button class="btn" data-a="login">Sign in</button></div></div>
+  <p class="sub" style="font-size:14px;text-align:center;margin-top:14px">Demo logins: <span class="cred">boss / 1111 · admin / 2222 · t1 / 5000 · st1 / 4000</span></p></div>`;
+}
+function doLogin(){
+  const u=enD($('lu').value.trim()).toLowerCase(),p=enD($('lp').value.trim()),A=S.auth;
+  const st=S.students.find(x=>x.user===u&&x.pw===p),te=S.teachers.find(x=>x.user===u&&x.pw===p);
+  const r=u===A.amir.u&&p===A.amir.p?'amir':u===A.boss.u&&p===A.boss.p?'boss':u===A.admin.u&&p===A.admin.p?'admin':te?'teacher':st?'student':null;
+  if(!r)return toast('Wrong username or password');
+  if(r!=='amir'&&isLocked()){render();return toast('The system is locked. Please renew.')}
+  V.role=r;if(r==='teacher')V.tn=te.name;if(r==='student')V.sid=st.id;
+  V.tab={boss:'ov',admin:'att',teacher:'att',student:'ses',amir:'lic'}[r];V.cid=null;V.q='';render();
+}
+const DI=d=>DAYS.indexOf(d);
+const sorted=l=>[...l].sort((a,b)=>dIdx(a)-dIdx(b)||a.time.localeCompare(b.time));
+const tnames=()=>S.teachers.map(t=>t.name);
+const mine=tn=>sorted(S.classes.filter(c=>c.teacher===tn));
+const byName=(a,b)=>a.name.localeCompare(b.name);
+const stSort=(a,b)=>{const x=cls(a.cid),y=cls(b.cid);return x.teacher.localeCompare(y.teacher)||dIdx(x)-dIdx(y)||x.time.localeCompare(y.time)||String(x.level).localeCompare(String(y.level))||byName(a,b)};
+const okQ=s=>!V.q||s.name.toLowerCase().includes(V.q.trim().toLowerCase());
+const absn=s=>Object.values(s.att).filter(v=>v==='a').length;
+const adj=s=>`<div class="adj"><input type="number" step="1" id="adj-${s.id}" placeholder="±" aria-label="Add or remove sessions"><button class="btn alt sm" data-a="adj" data-id="${s.id}">Apply</button></div>`;
+const searchBox=()=>`<div class="card" style="margin:14px 0"><input id="sq" placeholder="Search student by name" aria-label="Search" value="${esc(V.q||'')}"></div>`;
+const tabsH=T=>`<div class="tabs" role="tablist">${T.map(t=>`<button class="tab" role="tab" aria-selected="${t[0]===V.tab}" data-t="${t[0]}">${t[1]}</button>`).join('')}</div>`;
+const dayPick=()=>`<div class="dp">${DAYS.map((d,i)=>`<label><input type="checkbox" id="dk-${i}">${d}</label>`).join('')}</div>`;
+const pickedDays=()=>DAYS.filter((d,i)=>$('dk-'+i).checked);
+function rows(c,mode){
+  const ss=S.students.filter(s=>s.cid===c.id).sort(byName);
+  return ss.length?ss.map(s=>{const v=s.att[V.date];
+    const act=mode==='att'?`<div class="att"><button class="p ${v==='p'?'on':''}" data-a="mark" data-v="p" data-id="${s.id}">Present</button><button class="a ${v==='a'?'on':''}" data-a="mark" data-v="a" data-id="${s.id}">Absent</button></div>`:mode==='view'?(v==='p'?'<span class="chip ok">Present</span>':v==='a'?'<span class="chip bad">Absent</span>':'<span class="chip warn">Not marked</span>'):'';
+    const ph=mode==='view'&&v==='a'&&s.phone?` · <span class="cred">${esc(s.phone)}</span>`:'';
+    return `<div class="item" style="grid-template-columns:1fr auto"><div><div class="name">${esc(s.name)}</div><div class="meta"><span>${pres(s)} attended · ${s.total-pres(s)} left${ph}</span></div></div><div class="row">${act}${adj(s)}</div></div>`}).join(''):'<div class="empty">No students in this class yet.</div>';
+}
+const cH=c=>`${dstr(c)} ${c.time}`;
+function attView(tn,pick,mode){
+  const cl=mine(tn);
+  if(!cl.some(c=>c.id===V.cid))V.cid=cl[0]&&cl[0].id;
+  const c=cl.find(x=>x.id===V.cid);
+  return (pick?`<div class="card" style="margin-bottom:14px"><select id="tp" aria-label="Teacher name">${opts(tnames(),n=>[n,n],tn)}</select></div>`:'')
+  +`<div class="tabs" role="tablist">${cl.map(x=>`<button class="tab" role="tab" aria-selected="${x.id===V.cid}" data-a="slot" data-id="${x.id}">${cH(x)} · ${esc(x.level)}</button>`).join('')}</div>`
+  +(c?`<div class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0">${cH(c)} <span class="tag">${esc(c.level)}</span></h2>${mode==='att'?dateSel():''}</div>${rows(c,mode)}${mode==='att'?'<div style="margin-top:10px"><button class="btn alt sm" data-a="allp">Mark all present</button></div>':''}</div>`:'<div class="card empty">No classes for this teacher yet.</div>');
+}
+function absentCard(){
+  const ab=S.students.filter(s=>s.att[V.date]==='a').sort((a,b)=>cls(a.cid).teacher.localeCompare(cls(b.cid).teacher)||byName(a,b));
+  return `<div class="card" style="margin:14px 0"><h2>Absent on this date <span class="chip bad">${ab.length}</span></h2>${ab.length?ab.map(s=>{const c=cls(s.cid),ph=(s.phone||'').replace(/\D/g,''),m=L==='fa'?`سلام ${s.name}، امروز توی کلاس نبودی. همه‌چی مرتبه؟`:`Hello ${s.name}, we missed you in class today. Is everything okay?`;
+    return `<div class="item" style="grid-template-columns:1fr auto"><div><span class="name">${esc(s.name)}</span><div class="meta"><span>${esc(lbl(c))} · ${esc(c.level)}</span></div></div><div class="row"><a class="btn sm cred" href="tel:+${ph}">${esc(s.phone||'—')}</a><a class="btn g sm" target="_blank" rel="noopener" href="https://wa.me/${ph}?text=${encodeURIComponent(m)}">WhatsApp</a></div></div>`}).join(''):'<div class="empty">Nobody is absent on this date.</div>'}</div>`;
+}
+function adminAtt(){return `<div class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Date</h2>${dateSel()}</div></div>${absentCard()}${attView(V.tn,true,'view')}`}
+const clsAll=()=>[...S.classes].sort((a,b)=>a.teacher.localeCompare(b.teacher)||dIdx(a)-dIdx(b)||a.time.localeCompare(b.time));
+function addForm(cl,fee){
+  return `<div class="row"><input id="n" placeholder="Full name"><input id="ph" placeholder="WhatsApp number (with country code)" inputmode="tel"><select id="cs" aria-label="Class day and time">${opts(cl,c=>[c.id,`${lbl(c)} · ${c.level}`])}</select><input id="t" type="number" min="1" placeholder="Sessions" style="max-width:110px">${fee?'<input id="f" class="money" inputmode="numeric" placeholder="Tuition (Toman)">':''}<button class="btn" data-a="adds">Add</button></div>`;
+}
+const pk=()=>V.role==='teacher'?'t:'+V.tn:V.role==='student'?'s:'+V.sid:V.role;
+const lum=h=>{const n=parseInt(h.slice(1),16);return(0.299*(n>>16&255)+0.587*(n>>8&255)+0.114*(n&255))/255};
+function applyTheme(){const r=document.documentElement.style,p=V.role&&S.prefs[pk()]||{};const map={bg:'--user-bg',panel:'--user-panel',button:'--user-button',accent:'--user-accent',text:'--user-text'};Object.entries(map).forEach(([k,v])=>p[k]?r.setProperty(v,p[k]):r.removeProperty(v));if(p.bg){r.setProperty('--bg',p.bg);r.setProperty('--ink',lum(p.bg)>0.55?'#0d2c4f':'#f2f7fb')}else{r.removeProperty('--bg');r.removeProperty('--ink')}}
+const acct=()=>V.role==='teacher'?S.teachers.find(t=>t.name===V.tn):V.role==='student'?S.students.find(x=>x.id===V.sid):S.auth[V.role];
+const gU=a=>a.u!==undefined?a.u:a.user,gP=a=>a.u!==undefined?a.p:a.pw;
+const SW=['#65B9E8','#C4B5FD','#FFD6A5','#B8F2E6','#FFADAD','#E0E7EE','#1B2B4B'];
+function settings(){
+  const a=acct(),p=S.prefs[pk()]||{},defs={bg:'#65B9E8',panel:'#123B66',button:'#C7D8E5',accent:'#C4B5FD',text:'#F7FBFF'};
+  const fields=[['bg','Background'],['panel','Panels and cards'],['button','Buttons'],['accent','Accent and highlights'],['text','Text on panels']];
+  return `<div class="card"><h2>My account</h2><div class="grid"><input id="su" value="${esc(gU(a))}" aria-label="Username" autocomplete="off"><input id="sc" type="password" placeholder="Current password" aria-label="Current password"><input id="sp" type="password" placeholder="New password" aria-label="New password"><button class="btn" data-a="acct">Save</button></div></div>
+  <div class="card" style="margin-top:14px"><h2>Personalize my colors</h2><p class="meta">Choose a separate color for every part of your panel.</p><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px">${fields.map(([k,label])=>`<label class="color-setting" for="clr-${k}"><span>${label}</span><input type="color" id="clr-${k}" data-color-key="${k}" value="${p[k]||defs[k]}" aria-label="${label}"></label>`).join('')}</div><div class="sws" style="margin-top:12px">${SW.map(c=>`<button class="sw" style="background:${c}" data-a="bgp" data-v="${c}" aria-label="${c}"></button>`).join('')}<button class="btn alt sm" data-a="bgr">Reset all colors</button></div></div>`;
+}
+function parts(ms){const t=Math.floor(Math.max(0,ms)/1000),d=Math.floor(t/86400);return[Math.floor(d/30),d%30,Math.floor(t/3600)%24,Math.floor(t/60)%60,t%60]}
+function cdH(){
+  if(S.lic.locked)return '<div class="lockb">Locked by the owner</div>';
+  return `<div class="cd">${parts(S.lic.expires-Date.now()).map((v,i)=>`<div><b>${pad(v)}</b><span>${['Months','Days','Hours','Minutes','Seconds'][i]}</span></div>`).join('')}</div>`;
+}
+const expL=()=>{const d=new Date(S.lic.expires);return `${dl(d.toISOString().slice(0,10))} · ${d.toTimeString().slice(0,5)}`};
+function credit(){
+  const lk=isLocked(),dys=(S.lic.expires-Date.now())/864e5;
+  return `<div class="card"><h2>Credit <span class="chip ${lk?'bad':dys<=7?'warn':'ok'}">${lk?'Locked':'Active'}</span></h2><div id="cnt">${cdH()}</div><div class="meta" style="margin-top:12px"><span>Ends</span><span>${expL()}</span></div><p class="meta" style="margin:10px 0 0">All panels lock when the countdown reaches zero.</p></div>`;
+}
+function amirView(){
+  const T=[['lic','License'],['set','Settings']];
+  if(!T.some(t=>t[0]===V.tab))V.tab='lic';
+  const lic=`<div class="card"><h2>License <span class="chip ${isLocked()?'bad':'ok'}">${isLocked()?'Locked':'Active'}</span></h2><div id="cnt">${cdH()}</div><div class="meta" style="margin-top:12px"><span>Ends</span><span>${expL()}</span></div></div>
+  <div class="card" style="margin-top:14px"><h2>Set the lock date</h2><div class="row"><input id="ld" type="number" min="0" placeholder="Days from now"><input id="lh" type="number" min="0" placeholder="Hours"><button class="btn" data-a="lset">Set</button></div>
+  <div class="row" style="margin-top:10px"><input id="la" type="number" step="1" placeholder="Add or remove days (e.g. 30 or -5)"><button class="btn alt" data-a="ladd">Apply</button></div>
+  <div class="row" style="margin-top:10px"><button class="btn" data-a="lren">Renew +30 days</button><button class="btn alt" data-a="llock">${S.lic.locked?'Unlock now':'Lock now'}</button></div></div>`;
+  return `<h1 style="font-size:28px;margin:0 0 10px">Amir</h1>`+tabsH(T)+(V.tab==='set'?settings():lic);
+}
+function teacherView(){
+  const T=[['att','Attendance'],['nst','Add student'],['ncl','New class'],['msg','Messages'],['set','Settings']];
+  if(!T.some(t=>t[0]===V.tab))V.tab='att';
+  const cl=mine(V.tn);
+  const body={att:()=>attView(V.tn,false,'att'),msg:messageCenter(),set:settings,
+    nst:()=>cl.length?`<div class="card"><h2>Add student</h2>${addForm(cl,false)}</div>`:'<div class="card empty">Create a class first.</div>',
+    ncl:()=>`<div class="card"><h2>New class</h2><div class="grid"><div class="meta" style="color:var(--pt)">Class days</div>${dayPick()}<div class="row"><input id="ctm" type="time" aria-label="Time"><input id="cl" placeholder="Level"><button class="btn" data-a="addc2">Add</button></div></div></div><div class="card" style="margin-top:14px"><h2>My classes</h2>${cl.map(c=>`<div class="item" style="grid-template-columns:1fr auto"><span class="name">${cH(c)} <span class="tag">${esc(c.level)}</span></span><button class="btn alt sm" data-a="delc" data-id="${c.id}">Remove</button></div>`).join('')||'<div class="empty">No classes for this teacher yet.</div>'}</div>`}[V.tab]();
+  return `<h1 style="font-size:28px;margin:0">Teacher panel</h1><p class="sub">${esc(V.tn)}</p>${tabsH(T)}`+body;
+}
+function chart(s){
+  const ev=Object.entries(s.att).sort(),rest=Math.max(0,s.total-pres(s)),b=(c,t)=>`<span class="blk" style="background:${c}" title="${esc(t)}"></span>`;
+  return `<div class="blks">${ev.map(([d,v])=>b(v==='p'?'#A78BFA':'#FF5A5F',dl(d))).join('')}${Array.from({length:rest},()=>b('#FF9F43','Remaining')).join('')}</div><div class="lg"><span><i style="background:#A78BFA"></i>Attended <b>${pres(s)}</b></span><span><i style="background:#FF5A5F"></i>Absent <b>${absn(s)}</b></span><span><i style="background:#FF9F43"></i>Remaining <b>${rest}</b></span></div>`;
+}
+const luhn=n=>{let t=0,d=false;for(let i=n.length-1;i>=0;i--){let x=+n[i];if(d){x*=2;if(x>9)x-=9}t+=x;d=!d}return t%10===0};
+const fmtCard=c=>String(c).replace(/(.{4})(?=.)/g,'$1 ');
+const cpy=v=>`<button class="btn alt sm" data-a="copy" data-v="${esc(v)}">Copy</button>`;
+function opayView(){
+  const c=S.payc;
+  return `<div class="card"><h2>Online payment</h2><p class="meta" style="margin:0 0 10px">Students see these details in their Pay tab. Enter only the school’s own receiving account.</p>
+  <div class="grid"><input id="pb" placeholder="Bank name" value="${esc(c.bank)}" aria-label="Bank name"><input id="pc" class="cardn" inputmode="numeric" placeholder="Card number" value="${esc(fmtCard(c.card))}" aria-label="Card number" style="direction:ltr"><input id="pn" placeholder="Card holder name" value="${esc(c.holder)}" aria-label="Card holder name"><input id="ps" placeholder="Sheba (IR…)" value="${esc(c.sheba)}" aria-label="Sheba number" style="direction:ltr"><input id="pt" placeholder="Note for students (optional)" value="${esc(c.note)}" aria-label="Note"><button class="btn" data-a="psave">Save</button></div></div>
+  <div class="card" style="margin-top:14px"><h2>Test gateway <span class="chip ${c.test?'warn':'ok'}">${c.test?'Enabled':'Disabled'}</span></h2><p class="meta" style="margin:0 0 10px">Demo only: it credits students without real money. Keep it off.</p><button class="btn alt" data-a="ptest">${c.test?'Turn off':'Turn on'}</button></div>
+  <div class="card" style="margin-top:14px"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Warnings</h2>${S.alerts.length?'<button class="btn alt sm" data-a="aclr">Clear</button>':''}</div>${S.alerts.length?[...S.alerts].reverse().map(x=>{const st=S.students.find(y=>y.id===x.sid)||S.archive.find(y=>y.id===x.sid)||{name:'—'};return `<div class="item" style="grid-template-columns:1fr auto"><div><span class="name">${esc(st.name)}</span><div class="meta"><span>${dl(x.d)} · ${x.t}</span></div></div><span class="chip bad">Tracking number already used <span class="cred">${esc(x.trk)}</span></span></div>`}).join(''):'<div class="empty">No warnings.</div>'}</div>`;
+}
+function claimsCard(){
+  const n=S.claims.filter(c=>c.st==='pending').length,l=[...S.claims].sort((a,b)=>(a.st==='pending'?0:1)-(b.st==='pending'?0:1)||(b.sub||0)-(a.sub||0));
+  return `<div class="card" style="margin:14px 0"><h2>Verify card payments <span class="chip ${n?'warn':'ok'}">${n}</span></h2>${l.length?l.slice(0,30).map(c=>{const st=S.students.find(x=>x.id===c.sid)||S.archive.find(x=>x.id===c.sid)||{name:'—'};return `<div class="item" style="grid-template-columns:1fr auto"><div><span class="name">${esc(st.name)}</span><div class="meta"><span>${dl(c.d)} · ${c.t} · <span class="cred">${esc(c.trk)} · ****${esc(c.l4)}</span></span></div></div><div class="row"><b>${money(c.amt)}</b>${c.st==='pending'?`<button class="btn sm" data-a="capp" data-id="${c.id}">Approve</button><button class="btn alt sm" data-a="crej" data-id="${c.id}">Reject</button>`:`<span class="chip ${c.st==='ok'?'ok':'bad'}">${c.st==='ok'?'Approved':'Rejected'}</span>`}</div></div>`}).join(''):'<div class="empty">No payment requests yet.</div>'}</div>`;
+}
+function payTab(s,rest){
+  if(rest<=0)return '<div class="card empty">Nothing to pay.</div>';
+  const c=S.payc,have=c.card.length===16,mine2=S.claims.filter(x=>x.sid===s.id).reverse();
+  let o='';
+  if(have)o+=`<div class="card"><h2>Card-to-card transfer</h2><div class="meta" style="margin-bottom:8px"><b>Remaining: ${money(rest)}</b></div>
+  <div class="row" style="justify-content:space-between"><span class="meta">Bank</span><span>${esc(c.bank||'—')}</span></div>
+  <div class="row" style="justify-content:space-between"><span class="meta">Card number</span><span class="cred name">${fmtCard(c.card)}</span>${cpy(c.card)}</div>
+  <div class="row" style="justify-content:space-between"><span class="meta">Holder</span><span>${esc(c.holder||'—')}</span></div>
+  ${c.sheba?`<div class="row" style="justify-content:space-between"><span class="meta">Sheba</span><span class="cred">${esc(c.sheba)}</span>${cpy(c.sheba)}</div>`:''}
+  ${c.note?`<p class="meta" style="margin:8px 0 0">${esc(c.note)}</p>`:''}</div>
+  <div class="card" style="margin-top:14px"><h2>I have paid</h2><div class="grid"><input class="money" inputmode="numeric" id="ca" value="${rest.toLocaleString('en-US')}" aria-label="Amount (Toman)"><input id="ct2" placeholder="Tracking number" aria-label="Tracking number" style="direction:ltr" autocomplete="off"><input id="cl4" inputmode="numeric" maxlength="4" placeholder="Last 4 digits of your card" aria-label="Last 4 digits of your card" autocomplete="off"><div class="row"><span class="meta" style="color:var(--pt)">Transfer date</span>${dateSel()}<input id="cti" type="time" aria-label="Time"></div><button class="btn" data-a="claim">Send for verification</button></div><p class="meta" style="margin:10px 0 0">A receipt photo alone is not accepted. Staff check the tracking number against the bank statement.</p></div>`;
+  if(S.payc.test)o+=`<div class="card" style="margin-top:14px"><h2>Test gateway</h2><div class="row"><input class="money" inputmode="numeric" id="oa" value="${rest.toLocaleString('en-US')}" aria-label="Amount (Toman)"><button class="btn" data-a="gopay">Go to payment</button></div></div>`;
+  if(!have&&!S.payc.test)o+='<div class="card empty">Online payment is not set up yet. Please pay at the secretary.</div>';
+  if(mine2.length)o+=`<div class="card" style="margin-top:14px"><h2>My payment requests</h2>${mine2.map(x=>`<div class="item" style="grid-template-columns:1fr auto"><div><b>${money(x.amt)}</b><div class="meta"><span>${dl(x.d)} · ${x.t} · <span class="cred">${esc(x.trk)}</span></span></div></div><span class="chip ${x.st==='ok'?'ok':x.st==='rej'?'bad':'warn'}">${x.st==='ok'?'Approved':x.st==='rej'?'Rejected':'Pending approval'}</span></div>`).join('')}</div>`;
+  return o;
+}
+const lnOf=s=>s.name.trim().split(/\s+/).pop();
+const pending=()=>S.claims.filter(c=>c.st==='pending').length+S.students.reduce((a,s)=>a+s.pays.filter(p=>p.by==='online'&&!p.reg).length,0);
+function msgText(m,s){
+  const ln=lnOf(s),c=cls(s.cid),a=Math.round(m.amt).toLocaleString('en-US');
+  if(L==='fa')return m.k==='reg'?`${ln} عزیز، پرداخت شما (${a} تومان) دریافت شد و ثبت‌نام شما انجام شد.`:`${ln} عزیز، ترم جدید مبارک! کلاس شما: ${lbl(c)} · ${c.level}`;
+  return m.k==='reg'?`Dear ${ln}, your payment of ${a} Toman was received. You are registered.`:`Dear ${ln}, welcome to the new term! Your class: ${lbl(c)} · ${c.level}`;
+}
+const msgCard=(m,s)=>`<div class="card" style="margin-bottom:10px;border-inline-start:4px solid ${m.priority==='high'?'#ff9a9a':'var(--lit)'}"><div class="meta"><b>${esc(m.subject||(m.k==='reg'?'You are registered':m.k==='term'?'New term':'Message from Rahjoo'))}</b><span>${dl(m.d||today())}${m.t?' · '+esc(m.t):''}</span></div>${m.category?`<div class="meta" style="margin-top:4px"><span class="tag">${esc(m.category)}</span>${m.priority==='high'?'<span class="chip bad">Important</span>':''}</div>`:''}<p style="margin:8px 0 0;white-space:pre-wrap">${esc(m.body||msgText(m,s))}</p>${m.from?`<div class="meta" style="margin-top:10px">From: ${esc(m.from)}</div>`:''}</div>`;
+function gateway(s){
+  const g=V.gw;
+  return `<div class="card" style="max-width:460px;margin:0 auto"><div class="lockb" style="background:#ffd666">Test gateway: no real money moves.</div><h2>Rahjoo Language Academy</h2>
+  <div class="item" style="grid-template-columns:1fr auto"><span class="meta">Merchant</span><span>Rahjoo Language Academy</span></div>
+  <div class="item" style="grid-template-columns:1fr auto"><span class="meta">Order number</span><span class="cred">${esc(g.ref)}</span></div>
+  <div class="item" style="grid-template-columns:1fr auto"><span class="meta">Amount to pay</span><b>${money(g.amt)}</b></div>
+  <div class="grid" style="margin-top:14px"><button class="btn" data-a="gwok">Successful payment (test)</button><button class="btn alt" data-a="gwno">Cancel payment (test)</button></div></div>`;
+}
+function receipt(s){
+  const r=V.rcpt,ms=S.msgs.filter(m=>m.ref===r.ref&&m.sid===s.id);
+  ms.forEach(m=>m.read=true);save();
+  return `<div class="card t" style="margin-bottom:14px"><h2>Receipt</h2><div class="item" style="grid-template-columns:1fr auto"><span class="meta">Reference</span><span class="cred">${esc(r.ref)}</span></div><div class="item" style="grid-template-columns:1fr auto"><span class="meta">Amount</span><b>${money(r.amt)}</b></div><div class="item" style="grid-template-columns:1fr auto"><span class="meta">Date</span><span>${dl(r.d)} · ${r.t}</span></div></div>${ms.map(m=>msgCard(m,s)).join('')}<button class="btn" data-a="rcdone">Back to my panel</button>`;
+}
+function onlineCard(){
+  const q=[];S.students.forEach(s=>s.pays.forEach((p,i)=>{if(p.by==='online')q.push({s,p,i})}));
+  q.sort((a,b)=>(b.p.d+(b.p.t||'')).localeCompare(a.p.d+(a.p.t||'')));
+  return `<div class="card" style="margin:14px 0"><h2>Online payments</h2>${q.length?q.slice(0,20).map(x=>`<div class="item" style="grid-template-columns:1fr auto"><div><span class="name">${esc(x.s.name)}</span><div class="meta"><span>${dl(x.p.d)} · ${x.p.t||''} · <span class="cred">${esc(x.p.ref||'')}</span></span></div></div><div class="row"><b>${money(x.p.amt)}</b>${x.p.reg?'<span class="chip ok">Registered</span>':V.role==='admin'?`<button class="btn sm" data-a="regp" data-id="${x.s.id}" data-i="${x.i}">Register</button>`:'<span class="chip warn">Pending</span>'}</div></div>`).join(''):'<div class="empty">No online payments yet.</div>'}</div>`;
+}
+
+function messageCenter(){
+  const isTeacher=V.role==='teacher', allowed=isTeacher?S.students.filter(s=>mine(V.tn).some(c=>c.id===s.cid)):S.students;
+  const mineMsgs=S.msgs.filter(m=>m.kind==='broadcast'||m.kind==='direct'||m.kind==='class'||m.kind==='manual');
+  const sent=mineMsgs.filter(m=>!isTeacher||m.from===V.tn||m.senderRole==='teacher');
+  const unread=allowed.reduce((n,s)=>n+S.msgs.filter(m=>m.sid===s.id&&!m.read&&m.kind).length,0);
+  const classes=isTeacher?mine(V.tn):S.classes;
+  const recent=[...sent].sort((a,b)=>(b.created||0)-(a.created||0)).slice(0,35);
+  const recipientOptions=`<option value="all">All students ${isTeacher?'in my classes':''}</option><option value="class">One class</option><option value="student">One student</option>`;
+  const studentOptions=allowed.map(s=>`<option value="${s.id}">${esc(s.name)} · ${esc(cls(s.cid).level)}</option>`).join('');
+  const classOptions=classes.map(c=>`<option value="${c.id}">${esc(lbl(c))} · ${esc(c.level)}</option>`).join('');
+  return `${['boss','admin'].includes(V.role)?`<div class="card" style="margin-bottom:14px"><div class="row" style="justify-content:space-between"><div><h2 style="margin:0 0 4px">Live chat accounts</h2><div class="meta">Sync student accounts and class membership to the Python server. Passwords are stored there as secure hashes.</div></div><button class="btn" data-a="syncchat">Sync ${S.students.length} students</button></div></div>`:''}<div class="grid g4" style="margin-bottom:14px">
+    <div class="card y"><span class="big">${allowed.length}</span>Recipients available</div>
+    <div class="card t"><span class="big">${sent.length}</span>Messages in history</div>
+    <div class="card v"><span class="big">${unread}</span>Unread student messages</div>
+    <div class="card k"><span class="big">${recent.length}</span>Recent messages</div>
+  </div>
+  <div class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Compose message</h2><span class="chip ok">Instant delivery inside Rahjoo</span></div>
+    <div class="grid" style="margin-top:12px">
+      <div class="row"><select id="m-target" aria-label="Recipients">${recipientOptions}</select><select id="m-class" aria-label="Choose class" style="display:none">${classOptions}</select><select id="m-student" aria-label="Choose student" style="display:none">${studentOptions}</select></div>
+      <div class="row"><select id="m-template" aria-label="Message template"><option value="">Choose a template (optional)</option><option value="welcome">Welcome / registration</option><option value="class">Class reminder</option><option value="absence">Absence follow-up</option><option value="tuition">Tuition reminder</option><option value="progress">Progress update</option><option value="holiday">Holiday / schedule notice</option></select><select id="m-category" aria-label="Message category"><option>General</option><option>Class reminder</option><option>Attendance</option><option>Tuition</option><option>Progress</option><option>Announcement</option></select><select id="m-priority" aria-label="Priority"><option value="normal">Normal priority</option><option value="high">Important</option></select></div>
+      <input id="m-subject" maxlength="90" placeholder="Message subject">
+      <textarea id="m-body" rows="5" maxlength="1200" placeholder="Write a clear message for your students..." style="width:100%;resize:vertical"></textarea>
+      <div class="row"><span class="meta">Maximum 1,200 characters · saved in this browser</span><button class="btn" data-a="sendmsg">Send message</button></div>
+    </div>
+  </div>
+  <div class="card" style="margin-top:14px"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Message history</h2><input id="m-search" placeholder="Search messages or students" style="max-width:260px"></div>
+    ${recent.length?recent.map(m=>{const st=S.students.find(s=>s.id===m.sid);return `<div class="item" style="grid-template-columns:1fr auto"><div><div class="row" style="justify-content:flex-start"><b>${esc(m.subject||'Message')}</b><span class="chip ${m.priority==='high'?'bad':'ok'}">${m.priority==='high'?'Important':'Sent'}</span></div><div class="meta"><span>${esc(st?.name||'Student')} · ${esc(m.category||'General')} · ${dl(m.d||today())}</span></div><div style="white-space:pre-wrap;font-size:14px;margin-top:4px">${esc((m.body||'').slice(0,180))}</div></div><div class="row"><span class="chip ${m.read?'ok':'warn'}">${m.read?'Read':'Unread'}</span><button class="btn alt sm" data-a="delmsg" data-id="${m.id}">Delete</button>${st?.phone?`<a class="btn g sm" target="_blank" rel="noopener" href="https://wa.me/${String(st.phone).replace(/\D/g,'')}?text=${encodeURIComponent((m.subject?m.subject+'\n':'')+(m.body||''))}">WhatsApp</a>`:''}</div></div>`}).join(''):'<div class="empty">No messages sent yet. Compose your first message above.</div>'}
+  </div>`;
+}
+
+function student(){
+  const s=S.students.find(x=>x.id===V.sid),c=cls(s.cid),p=paid(s),rest=Math.max(0,s.fee-p);
+  if(V.gw)return gateway(s);
+  if(V.rcpt)return receipt(s);
+  const my=S.msgs.filter(m=>m.sid===s.id),un=my.filter(m=>!m.read).length;
+  const T=[['ses','Sessions'],['pay','Pay online'],['msg','Messages'+(un?` (${un})`:'')],['chat','Class Chat'],['set','Settings']];
+  if(!T.some(t=>t[0]===V.tab))V.tab='ses';
+  const hist=Object.entries(s.att).sort().reverse().slice(0,8);
+  const top=`<div class="card t" style="margin-bottom:14px"><span class="big">${esc(s.name)}</span>${esc(lbl(c))} · ${esc(c.level)}</div>`+tabsH(T);
+  if(V.tab==='set')return top+settings();
+  if(V.tab==='chat')return top+`<div class="card"><h2>Rahjoo Live Class Chat</h2><p class="meta" style="margin:0 0 14px">Chat privately with classmates, create study groups and receive messages live across devices.</p><a class="btn" href="/chat">Open Class Chat ↗</a><p class="meta" style="margin-top:12px">Sign in with the same student username and password used for Rahjoo.</p></div>`;
+  if(V.tab==='msg'){const out=top+(my.length?[...my].reverse().map(m=>msgCard(m,s)).join(''):'<div class="card empty">No messages yet.</div>');my.forEach(m=>m.read=true);if(un)save();return out}
+  if(V.tab==='pay')return top+payTab(s,rest);
+  return top+`<div class="card"><h2>Session chart</h2>${chart(s)}</div><div class="grid g3" style="margin-top:14px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))">
+  <div class="card"><h2>Tuition <span class="chip ${!s.fee?'warn':rest<=0?'ok':p?'warn':'bad'}">${!s.fee?'No tuition set':rest<=0?'Paid in full':p?'Partly paid':'Unpaid'}</span></h2><div class="bar m"><span style="width:${pct(p,s.fee)}%"></span></div><div class="meta"><span>${money(p)}</span><span>of ${money(s.fee)}</span></div><div class="meta"><b>Remaining: ${money(rest)}</b></div></div>
+  <div class="card"><h2>Recent classes</h2>${hist.length?hist.map(([d,v])=>`<div class="meta"><span>${dl(d)}</span><span>${v==='p'?'✅ Present':'❌ Absent'}</span></div>`).join(''):'<div class="empty">Nothing yet</div>'}</div></div>`;
+}
+function bars(vals){
+  const mx=Math.max(1,...vals.map(v=>v[1])),w=300/vals.length;
+  return `<svg viewBox="0 0 300 140" width="100%" role="img">${vals.map((v,i)=>{const h=v[1]/mx*78,x=i*w+w/2;return `<rect x="${i*w+8}" y="${100-h}" width="${w-16}" height="${h}" rx="4" fill="${i%2?'#65B9E8':'#C4B5FD'}"/><text x="${x}" y="${95-h}" text-anchor="middle">${v[3]}</text><text x="${x}" y="115" text-anchor="middle">${v[0]}</text><text x="${x}" y="129" text-anchor="middle" style="fill:#C4B5FD">${v[2]}</text>`}).join('')}</svg>`;
+}
+function ledgerCard(day,sel){
+  const L=[];S.students.forEach(s=>s.pays.forEach(p=>{if(p.d===day)L.push({s,p})}));
+  L.sort((a,b)=>(a.p.t||'').localeCompare(b.p.t||''));
+  const tot=L.reduce((a,x)=>a+x.p.amt,0);
+  return `<div class="card" style="margin:14px 0"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Payments received</h2>${sel?dateSel():`<span class="meta"><b>${dl(day)}</b></span>`}</div><div class="meta" style="margin:10px 0"><b>Total: ${money(tot)}</b><span>${L.length} payments</span></div>${L.length?L.map(x=>`<div class="item" style="grid-template-columns:1fr auto"><div><span class="name">${esc(x.s.name)}</span><div class="meta"><span>${x.p.t?x.p.t+' · ':''}${x.p.by==='boss'?'Boss':x.p.by==='admin'?'Admin':x.p.by==='online'?'Online':x.p.by==='card'?'Card transfer':'—'}</span></div></div><b>${money(x.p.amt)}</b></div>`).join(''):'<div class="empty">No payments on this date.</div>'}</div>`;
+}
+function ov(){
+  const st=S.students,cur=jmk(today()),ms=[0,1,2,3,4,5,6].map(k=>cur-6+k);
+  const inc=ms.map(i=>st.reduce((a,s)=>a+s.pays.filter(p=>jmk(p.d)===i).reduce((x,p)=>x+p.amt,0),0));
+  const nw=ms.map(i=>st.filter(s=>jmk(s.joined)===i).length);
+  const gr=(a,i)=>a[i-1]?`${a[i]>=a[i-1]?'▲':'▼'}${Math.abs(Math.round((a[i]-a[i-1])/a[i-1]*100))}%`:'–';
+  const mk=(a,f)=>ms.map((m,i)=>[mn(m%12+1),a[i],gr(a,i),f(a[i])]).slice(1);
+  const owed=st.reduce((a,s)=>a+Math.max(0,s.fee-paid(s)),0);
+  return `<div class="grid g4"><div class="card y"><span class="big">${st.length}</span>Students</div><div class="card t"><span class="big">${S.teachers.length}</span>Teachers</div>
+  <div class="card k"><span class="big">${Math.round(st.reduce((a,s)=>a+paid(s),0)/1000).toLocaleString('en-US')}k</span>Collected (Toman)</div><div class="card v"><span class="big">${Math.round(owed/1000).toLocaleString('en-US')}k</span>Still owed (Toman)</div></div>
+  ${ledgerCard(today(),false)}
+  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))"><div class="card"><h2>New students per month</h2>${bars(mk(nw,v=>v))}<div class="meta"><span>▲▼ vs previous month</span></div></div>
+  <div class="card"><h2>Income per month (k Toman)</h2>${bars(mk(inc,v=>Math.round(v/1000)))}<div class="meta"><span>▲▼ vs previous month</span></div></div></div>`;
+}
+function sch(){
+  const tn=V.tn,cl=mine(tn);
+  return `<div class="card"><select id="tp" aria-label="Teacher name">${opts(tnames(),n=>[n,n],tn)}</select></div>
+  ${cl.length?cl.map(c=>`<div class="card" style="margin-top:14px"><div class="row" style="justify-content:space-between"><h2 style="margin:0">${cH(c)} <span class="tag">${esc(c.level)}</span></h2><button class="btn alt sm" data-a="delc" data-id="${c.id}">Remove</button></div>${rows(c,false)}</div>`).join(''):'<div class="card empty" style="margin-top:14px">No classes for this teacher yet.</div>'}`;
+}
+function stRow(s){
+  return `<div class="item"><div><span class="name">${esc(s.name)}</span><div class="meta"><span class="cred">${esc(s.phone||'')}</span></div></div><div><div class="bar"><span style="width:${pct(pres(s),s.total)}%"></span></div><div class="meta"><span>${pres(s)} attended</span><span>${s.total-pres(s)} left</span></div></div><div class="row">${adj(s)}<button class="btn alt sm" data-a="dels" data-id="${s.id}">Delete</button></div></div>`;
+}
+function stList(){
+  const out=[...S.teachers].sort(byName).map(t=>{const b=mine(t.name).map(c=>{const ss=S.students.filter(s=>s.cid===c.id&&okQ(s)).sort(byName);return ss.length?`<div class="meta" style="margin-top:12px"><b>${cH(c)} · ${esc(c.level)}</b></div>`+ss.map(stRow).join(''):''}).join('');return b?`<div class="card" style="margin-top:14px"><h2>${esc(t.name)}</h2>${b}</div>`:''}).join('');
+  return out||'<div class="card empty">No students found.</div>';
+}
+function stu(){
+  const adm=V.role==='admin';
+  return (adm?`<div class="card"><h2>Add teacher or class</h2><div class="grid"><div class="row"><input id="ct" list="tl" placeholder="Teacher name"><datalist id="tl">${tnames().map(n=>`<option value="${esc(n)}">`).join('')}</datalist><input id="ctm" type="time" aria-label="Time"><input id="cl" placeholder="Level"></div><div class="meta" style="color:var(--pt)">Class days</div>${dayPick()}<button class="btn" data-a="addt">Add</button></div></div><div class="card" style="margin-top:14px"><h2>Add a student</h2>${addForm(clsAll(),true)}</div>`:'')+searchBox()+`<div id="lst">${stList()}</div>`;
+}
+function payCard(s){
+  const p=paid(s),r=Math.max(0,s.fee-p),c=cls(s.cid),ph=(s.phone||'').replace(/\D/g,'');
+  const msg=L==='fa'?fd(`سلام ${s.name}، یادآوری از آموزشگاه رهجو: ${Math.round(r).toLocaleString('en-US').replace(/,/g,'٬')} تومان از شهریه‌ت هنوز باز مونده. ممنون!`):`Hello ${s.name}, this is a friendly reminder from Rahjoo Academy: ${money(r)} of your tuition is still open. Thank you!`;
+  return `<div class="card"><div class="row" style="justify-content:space-between"><div><span class="name">${esc(s.name)}</span><div class="meta"><span>${esc(lbl(c))}</span></div></div><span class="chip ${!s.fee?'warn':r<=0?'ok':p?'warn':'bad'}" style="flex:0 0 auto">${!s.fee?'No tuition set':r<=0?'Paid in full':p?'Partly paid':'Unpaid'}</span></div>
+  <div class="bar m" style="margin:8px 0 2px"><span style="width:${pct(p,s.fee)}%"></span></div><div class="meta"><span>${money(p)} paid</span><span>${money(s.fee)} total</span></div>
+  <div class="meta" style="margin-top:4px"><b style="color:#ffd666">Remaining: ${money(r)}</b></div>
+  <div class="row" style="margin-top:10px"><input class="money" inputmode="numeric" id="p-${s.id}" placeholder="Amount (Toman)"><button class="btn sm" data-a="pay" data-id="${s.id}">Record payment</button>${r>0&&ph?`<a class="btn g sm" target="_blank" rel="noopener" href="https://wa.me/${ph}?text=${encodeURIComponent(msg)}">WhatsApp reminder</a>`:''}</div>
+  <div class="row" style="margin-top:8px"><input class="money" inputmode="numeric" id="fee-${s.id}" placeholder="Tuition (Toman)"><button class="btn alt sm" data-a="setfee" data-id="${s.id}">Set tuition</button></div></div>`;
+}
+function payList(){
+  const l=S.students.filter(okQ).sort(stSort);
+  if(!l.length)return '<div class="card empty">No students found.</div>';
+  let lt='',lc='';
+  return l.map(s=>{const c=cls(s.cid);let x='';
+    if(c.teacher!==lt){lt=c.teacher;lc='';x+=`<div class="card" style="margin:18px 0 6px;padding:8px 16px"><h2 style="margin:0">${esc(c.teacher)}</h2></div>`}
+    if(c.id!==lc){lc=c.id;x+=`<div class="meta" style="color:var(--ink);margin:10px 4px 6px"><b>${cH(c)} · ${esc(c.level)}</b></div>`}
+    return x+`<div style="margin-bottom:10px">${payCard(s)}</div>`}).join('');
+}
+function pay(){return `${V.role==='boss'?ledgerCard(V.date,true):''}${claimsCard()}${S.students.some(s=>s.pays.some(p=>p.by==='online'))?onlineCard():''}${searchBox()}<div id="lst">${payList()}</div>`}
+function arc(){
+  return `<div class="card"><h2>Archive</h2>${S.archive.length?S.archive.map(s=>`<div class="item" style="grid-template-columns:1fr auto"><div><span class="name">${esc(s.name)}</span><div class="meta"><span>${esc(lbl(cls(s.cid)))} · Deleted ${jd(s.deleted)}</span></div></div><div class="row"><button class="btn sm" data-a="rest" data-id="${s.id}">Restore</button><button class="btn alt sm" data-a="purge" data-id="${s.id}">Delete forever</button></div></div>`).join(''):'<div class="empty">The archive is empty.</div>'}</div>`;
+}
+function accList(){
+  const q=V.q?V.q.trim().toLowerCase():'';
+  const tl=[...S.teachers].filter(t=>!q||t.name.toLowerCase().includes(q)).sort(byName);
+  let last='';
+  const sl=S.students.filter(okQ).sort(byName).map(s=>{const ch=s.name[0].toUpperCase(),h=ch!==last?(last=ch,`<div class="meta" style="margin-top:10px"><b>${esc(ch)}</b></div>`):'';return h+`<div class="item" style="grid-template-columns:1fr auto"><div><span class="name">${esc(s.name)}</span><div class="meta"><span>${esc(lbl(cls(s.cid)))}</span></div></div><span class="cred">${esc(s.user)} / ${esc(s.pw)}</span></div>`}).join('');
+  return `<div class="card" style="margin-top:14px"><h2>Teacher logins</h2>${tl.map(t=>`<div class="item" style="grid-template-columns:1fr auto"><span class="name">${esc(t.name)}</span><span class="cred">${esc(t.user)} / ${esc(t.pw)}</span></div>`).join('')||'<div class="empty">No students found.</div>'}</div>
+  <div class="card" style="margin-top:14px"><h2>Student logins</h2>${sl||'<div class="empty">No students found.</div>'}</div>`;
+}
+function acc(){
+  return `<div class="card"><h2>Account passwords</h2><div class="grid">${['boss','admin'].map(r=>`<div class="row"><b style="flex:0 0 90px">${r==='boss'?'Boss':'Admin'}</b><span class="cred" style="flex:0 0 70px">${esc(S.auth[r].u)}</span><input id="${r}p" value="${esc(S.auth[r].p)}" aria-label="Password"><button class="btn sm" data-a="pw" data-r="${r}">Save</button></div>`).join('')}</div></div>${searchBox()}<div id="lst">${accList()}</div>`;
+}
+function admin(){
+  const boss=V.role==='boss',T=boss?[['ov','Overview'],['sch','Schedule'],['stu','Students'],['pay','Payments'+(pending()?` (${pending()})`:'')],['msg','Messages'],['opay','Online payment'],['arc','Archive'],['acc','Accounts'],['crd','Credit'],['set','Settings']]:[['att','Attendance'],['stu','Students'],['pay','Payments'+(pending()?` (${pending()})`:'')],['msg','Messages'],['crd','Credit'],['set','Settings']];
+  if(!T.some(t=>t[0]===V.tab))V.tab=T[0][0];
+  if(!tnames().includes(V.tn))V.tn=tnames()[0];
+  return `<h1 style="font-size:28px;margin:0 0 10px">${boss?'Manager panel':'Secretary panel'}</h1>${tabsH(T)}`+({ov,sch,stu,pay,msg:messageCenter,opay:opayView,arc,acc,crd:credit,set:settings,att:adminAtt})[V.tab]();
+}
+function render(){
+  if(V.role&&V.role!=='amir'&&isLocked())V=outV();
+  $('top').innerHTML=`<div class="logo"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" style="filter:drop-shadow(0 0 6px #7652B8)"><path d="M13 2 4 14h6l-1 8 9-12h-6z" fill="#C4B5FD" stroke="#7652B8" stroke-width=".6" stroke-linejoin="round"/></svg>Rahjoo Academy</div><div class="row" style="flex:0 0 auto">${V.role?'<button class="btn sm" data-a="out">Log out</button>':''}<button class="btn sm" data-a="lang">${L==='fa'?'English':'فارسی'}</button><button class="btn sm" data-a="theme" aria-label="Toggle theme">🌓</button></div>`;
+  $('main').innerHTML=V.role==='student'?student():V.role==='teacher'?teacherView():V.role==='amir'?amirView():V.role?admin():login();
+  applyTheme();applyLang();
+}
+const allU=ex=>[S.auth.boss,S.auth.admin,S.auth.amir,...S.teachers,...S.students,...S.archive].filter(x=>x!==ex).map(gU);
+document.addEventListener('click',e=>{
+  const el=e.target.closest('[data-t],[data-a]');if(!el)return;
+  if(el.dataset.t){V.tab=el.dataset.t;V.q='';return render()}
+  const a=el.dataset.a,id=el.dataset.id,s=S.students.find(x=>x.id===id),g=i=>$(i).value.trim();
+  if(a==='lang'){L=L==='fa'?'en':'fa';try{localStorage.setItem('rahjoo-lang',L)}catch(e){}}
+  else if(a==='theme'){const r=document.documentElement,d=r.dataset.theme==='dark'||(!r.dataset.theme&&matchMedia('(prefers-color-scheme:dark)').matches);r.dataset.theme=d?'light':'dark'}
+  else if(a==='out'){V=outV()}
+  else if(a==='login'){return doLogin()}
+  else if(a==='syncchat'){
+    const btn=el;btn.disabled=true;btn.textContent='Syncing…';
+    fetch('/api/admin/sync',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
+      admin_username:S.auth.boss.u,admin_password:S.auth.boss.p,
+      classes:S.classes.map(c=>({id:c.id,level:c.level||'',teacher:c.teacher||''})),
+      students:S.students.map(st=>({id:st.id,name:st.name,username:st.user,password:st.pw,class_id:st.cid}))
+    })}).then(async r=>{const d=await r.json();if(!r.ok)throw new Error(d.error||'Sync failed');toast(`Synced ${d.synced} student accounts`)})
+      .catch(err=>toast(err.message==='Failed to fetch'?'Python server is not running':err.message))
+      .finally(()=>{btn.disabled=false;btn.textContent=`Sync ${S.students.length} students`});
+    return;
+  }
+  else if(a==='slot'){V.cid=id}
+  else if(a==='adj'){const v=parseInt($('adj-'+id).value,10);if(!v)return toast('Enter a number, e.g. 2 or -1');s.total=Math.max(pres(s),s.total+v);save();toast(v>0?'Sessions added':'Sessions removed')}
+  else if(a==='pw'){const r=el.dataset.r,v=$(r+'p').value.trim();if(v.length<3)return toast('Password is too short');S.auth[r].p=v;save();toast('Password updated')}
+  else if(a==='acct'){const ac=acct(),u=enD(g('su')).toLowerCase(),np=enD(g('sp'));
+    if(enD(g('sc'))!==gP(ac))return toast('Current password is wrong');
+    if(u.length<2)return toast('Username is too short');
+    if(allU(ac).includes(u))return toast('This username is already taken');
+    if(np&&np.length<3)return toast('Password is too short');
+    if(ac.u!==undefined){ac.u=u;if(np)ac.p=np}else{ac.user=u;if(np)ac.pw=np}
+    save();toast('Account updated')}
+  else if(a==='bgp'){S.prefs[pk()]={bg:el.dataset.v};save()}
+  else if(a==='bgr'){delete S.prefs[pk()];save()}
+  else if(a==='mark'){s.att[V.date]===el.dataset.v?delete s.att[V.date]:s.att[V.date]=el.dataset.v;save()}
+  else if(a==='allp'){S.students.filter(x=>x.cid===V.cid).forEach(x=>x.att[V.date]='p');save();toast('All marked present')}
+  else if(a==='addt'){const n=g('ct');if(!n)return toast('Enter a teacher name');const dy=pickedDays(),tm=$('ctm').value,had=S.teachers.some(t=>t.name===n);
+    if(dy.length&&!tm)return toast('Pick the class time');
+    ensureT(n);if(dy.length)S.classes.push({id:uid(),teacher:n,days:dy,day:dy[0],time:tm,level:g('cl')||'—'});
+    V.tn=n;save();toast(dy.length?'Class added':had?'Teacher already exists':'Teacher added')}
+  else if(a==='addc2'){const dy=pickedDays(),tm=$('ctm').value;if(!dy.length)return toast('Pick at least one day');if(!tm)return toast('Pick the class time');
+    const c={id:uid(),teacher:V.tn,days:dy,day:dy[0],time:tm,level:g('cl')||'—'};S.classes.push(c);V.cid=c.id;save();toast('Class added')}
+  else if(a==='delc'){if(S.students.some(x=>x.cid===id))return toast('Move this class’s students first');S.classes=S.classes.filter(c=>c.id!==id);save()}
+  else if(a==='adds'){const t=+$('t').value;if(!g('n')||!(t>0)||!$('cs').value)return toast('Name and sessions are required');S.students.push({id:uid(),name:g('n'),phone:g('ph'),cid:$('cs').value,total:t,fee:$('f')?readM('f'):0,att:{},pays:[],joined:today(),user:'st'+uid().slice(0,3),pw:String(1000+Math.floor(Math.random()*9000))});save();toast('Student added')}
+  else if(a==='dels'){if(confirm(tt('Move this student to the archive?'))){S.archive.push({...s,deleted:today()});S.students=S.students.filter(x=>x.id!==id);save();toast('Moved to archive')}}
+  else if(a==='rest'){const i=S.archive.findIndex(x=>x.id===id);if(i>=0){const r=S.archive.splice(i,1)[0];delete r.deleted;if(!S.classes.some(c=>c.id===r.cid))r.cid=S.classes[0]&&S.classes[0].id;S.students.push(r);save();toast('Student restored')}}
+  else if(a==='purge'){if(confirm(tt('Delete forever? This cannot be undone.'))){S.archive=S.archive.filter(x=>x.id!==id);save()}}
+  else if(a==='pay'){const v=readM('p-'+id);if(!(v>0))return toast('Enter a valid amount');s.pays.push({d:today(),t:nowT(),amt:v,by:V.role});save();toast('Payment recorded')}
+  else if(a==='setfee'){if(!$('fee-'+id).value.trim())return toast('Enter a valid amount');s.fee=readM('fee-'+id);save();toast('Tuition saved')}
+  else if((a==='gopay'||a==='gwok')&&!S.payc.test){V.gw=null;toast('Test gateway is off')}
+  else if(a==='psave'){const cd=enD(g('pc')).replace(/\D/g,''),sh=enD(g('ps')).replace(/\s/g,'').toUpperCase();
+    if(cd&&!(cd.length===16&&luhn(cd)))return toast('Card number is not valid');
+    if(sh&&!/^IR\d{24}$/.test(sh))return toast('Sheba must be IR followed by 24 digits');
+    S.payc={...S.payc,bank:g('pb'),card:cd,holder:g('pn'),sheba:sh,note:g('pt')};save();toast('Saved')}
+  else if(a==='ptest'){S.payc.test=!S.payc.test;save()}
+  else if(a==='aclr'){S.alerts=[];save()}
+  else if(a==='bgp'){S.prefs[pk()]={...(S.prefs[pk()]||{}),bg:el.dataset.v};save();applyTheme();render()}
+  else if(a==='bgr'){delete S.prefs[pk()];save();applyTheme();render();toast('Colors reset')}
+  else if(a==='copy'){try{navigator.clipboard.writeText(el.dataset.v).then(()=>toast('Copied'),()=>toast('Copy failed'))}catch(x){toast('Copy failed')}return}
+  else if(a==='claim'){const me=S.students.find(x=>x.id===V.sid),rest=Math.max(0,me.fee-paid(me)),amt=readM('ca'),trk=enD($('ct2').value).toUpperCase().replace(/[^A-Z0-9]/g,''),l4=enD($('cl4').value).replace(/\D/g,''),tm=$('cti').value;
+    const pend=S.claims.filter(c=>c.sid===me.id&&c.st==='pending').reduce((x,c)=>x+c.amt,0);
+    if(!(amt>0))return toast('Enter a valid amount');
+    if(amt>rest)return toast('Amount is more than the remaining tuition');
+    if(amt+pend>rest)return toast('Too many pending requests for this amount');
+    if(trk.length<6)return toast('Enter the tracking number');
+    if(l4.length!==4)return toast('Enter the last 4 digits of your card');
+    if(!tm)return toast('Pick the transfer time');
+    if(V.date>today())return toast('The date cannot be in the future');
+    const used=S.claims.some(c=>c.trk===trk)||[...S.students,...S.archive].some(x=>x.pays.some(q=>String(q.ref||'').toUpperCase()===trk));
+    if(used){S.alerts.push({id:uid(),sid:me.id,trk,d:today(),t:nowT()});save();return toast('This tracking number was already used')}
+    S.claims.push({id:uid(),sid:me.id,amt,trk,l4,d:V.date,t:tm,sub:Date.now(),st:'pending'});save();toast('Sent for verification')}
+
+  else if(a==='sendmsg'){
+    const target=$('m-target')?.value||'all',cat=$('m-category')?.value||'General',priority=$('m-priority')?.value||'normal';
+    const subject=$('m-subject')?.value.trim(),body=$('m-body')?.value.trim();
+    if(!subject)return toast(tt('Write a subject first'));
+    if(!body)return toast(tt('Write a message first'));
+    let recipients=V.role==='teacher'?S.students.filter(x=>mine(V.tn).some(c=>c.id===x.cid)):S.students;
+    if(target==='class'){const cid=$('m-class').value;recipients=recipients.filter(x=>x.cid===cid)}
+    if(target==='student'){const sid=$('m-student').value;recipients=recipients.filter(x=>x.id===sid)}
+    if(!recipients.length)return toast(tt('No recipients found'));
+    const stamp=Date.now(),from=V.role==='teacher'?V.tn:V.role==='admin'?'Secretary':'Manager';
+    recipients.forEach(st=>S.msgs.push({id:uid(),sid:st.id,kind:target==='all'?'broadcast':target==='class'?'class':'direct',subject,body,category:cat,priority,from,senderRole:V.role,d:today(),t:nowT(),created:stamp,read:false}));
+    save();toast(tt('Message sent'));V.tab='msg';return render();
+  }
+  else if(a==='delmsg'){
+    if(confirm(tt('Delete message?'))){S.msgs=S.msgs.filter(m=>m.id!==id);save();toast(tt('Deleted'))}
+  }
+  else if(a==='capp'){const c=S.claims.find(x=>x.id===id),st=c&&S.students.find(x=>x.id===c.sid);if(!st||c.st!=='pending')return;c.st='ok';c.by=V.role;st.pays.push({d:c.d,t:c.t,amt:c.amt,by:'card',ref:c.trk,reg:true,regBy:V.role});['reg','term'].forEach(k=>S.msgs.push({id:uid(),sid:st.id,k,amt:c.amt,ref:c.trk,d:today(),t:nowT(),read:false}));save();toast('Payment approved')}
+  else if(a==='crej'){const c=S.claims.find(x=>x.id===id);if(c&&c.st==='pending'){c.st='rej';c.by=V.role;save();toast('Payment rejected')}}
+  else if(a==='gopay'){const me=S.students.find(x=>x.id===V.sid),rest=Math.max(0,me.fee-paid(me)),amt=readM('oa');if(!(amt>0))return toast('Enter a valid amount');if(amt>rest)return toast('Amount is more than the remaining tuition');V.gw={amt,ref:'RJ'+String(Date.now()).slice(-8)}}
+  else if(a==='gwok'){const me=S.students.find(x=>x.id===V.sid),g=V.gw,d=today(),t=nowT();me.pays.push({d,t,amt:g.amt,by:'online',ref:g.ref,reg:false});['reg','term'].forEach(k=>S.msgs.push({id:uid(),sid:me.id,k,amt:g.amt,ref:g.ref,d,t,read:false}));V.rcpt={ref:g.ref,amt:g.amt,d,t};V.gw=null;save()}
+  else if(a==='gwno'){V.gw=null;toast('Payment cancelled')}
+  else if(a==='rcdone'){V.rcpt=null;V.tab='ses'}
+  else if(a==='regp'){const pp=s.pays[+el.dataset.i];pp.reg=true;pp.regBy=V.role;save();toast('Marked as registered')}
+  else if(a==='lset'){const d=parseFloat($('ld').value)||0,h=parseFloat($('lh').value)||0;if(d<=0&&h<=0)return toast('Enter days or hours');S.lic.expires=Date.now()+d*864e5+h*36e5;save();toast('Lock date set')}
+  else if(a==='ladd'){const v=parseFloat($('la').value);if(!v)return toast('Enter days or hours');S.lic.expires=(v>0?Math.max(Date.now(),S.lic.expires):S.lic.expires)+v*864e5;save();toast('Lock date set')}
+  else if(a==='lren'){S.lic.expires=Math.max(Date.now(),S.lic.expires)+30*864e5;S.lic.locked=false;save();toast('Renewed')}
+  else if(a==='llock'){S.lic.locked=!S.lic.locked;save();toast('Lock changed')}
+  render();
+});
+
+document.addEventListener('change',e=>{
+  if(e.target.id==='m-target'){
+    const v=e.target.value;
+    $('m-class').style.display=v==='class'?'':'none';
+    $('m-student').style.display=v==='student'?'':'none';
+  }
+  if(e.target.id==='m-template'){
+    const templates={
+      welcome:['Welcome to Rahjoo','We are happy to have you with us. Welcome to Rahjoo Language Academy!'],
+      class:['Class reminder','A friendly reminder about your upcoming English class. Please check your class schedule in Rahjoo.'],
+      absence:['Checking in','We noticed you were absent from a recent class. Please contact the academy if you need help catching up.'],
+      tuition:['Tuition reminder','This is a friendly reminder to review your tuition balance. Please contact the academy secretary if you have any questions.'],
+      progress:['Your learning progress','We would like to share an update about your learning progress. Please contact your teacher for feedback and next steps.'],
+      holiday:['Schedule announcement','Please note this update to the academy schedule. Contact the secretary if you need clarification.']
+    };
+    const t=templates[e.target.value];if(t){$('m-subject').value=t[0];$('m-body').value=t[1]}
+  }
+});
+document.addEventListener('input',e=>{
+  if(e.target.id==='m-search'){
+    const q=e.target.value.trim().toLowerCase();
+    document.querySelectorAll('#main .item').forEach(row=>{if(row.querySelector('[data-a="delmsg"]'))row.style.display=row.textContent.toLowerCase().includes(q)?'':'none'});
+  }
+});
+
+document.addEventListener('change',e=>{
+  const id=e.target.id;
+  if(id==='jd'||id==='jm'||id==='jy'){const y=+$('jy').value,m=+$('jm').value,d=Math.min(+$('jd').value,m<7?31:m<12?30:29),q=j2g(y,m,d);V.date=`${q[0]}-${pad(q[1])}-${pad(q[2])}`;render()}
+  if(id==='tp'){V.tn=e.target.value;V.cid=null;render()}
+});
+document.addEventListener('input',e=>{
+  const t=e.target;
+  if(t.classList&&t.classList.contains('money')){const d=enD(t.value).replace(/\D/g,'');t.value=d?Number(d).toLocaleString('en-US'):''}
+  else if(t.classList&&t.classList.contains('cardn')){t.value=fmtCard(enD(t.value).replace(/\D/g,'').slice(0,16))}
+  else if(t.id==='sq'){V.q=t.value;const l=$('lst');if(l){l.innerHTML=({stu:stList,pay:payList,acc:accList})[V.tab]();tr(l)}}
+  else if(t.dataset&&t.dataset.colorKey){const k=t.dataset.colorKey;S.prefs[pk()]={...(S.prefs[pk()]||{}),[k]:t.value};save();applyTheme()}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='lp')doLogin()});
+addEventListener('storage',e=>{if(e.key===KEY&&e.newValue){try{S=JSON.parse(e.newValue)}catch(x){return}const f=document.activeElement;if(!f||!/INPUT|SELECT|TEXTAREA/.test(f.tagName))render()}});
+setInterval(()=>{
+  if(V.role&&V.role!=='amir'&&isLocked()){V=outV();render();return}
+  const c=$('cnt');if(c){c.innerHTML=cdH();if(L==='fa')tr(c)}
+},1000);
+render();
+
+// Create a subtle field of random English letters, each drifting from its own position.
+(function(){
+ const field=document.getElementById('letterField');
+ if(!field)return;
+ const chars='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz';
+ for(let i=0;i<58;i++){
+   const el=document.createElement('span');
+   el.className='letter-float';
+   el.textContent=chars[Math.floor(Math.random()*chars.length)];
+   const x=Math.random()*100, y=Math.random()*100;
+   const dx=(Math.random()-.5)*Math.min(220,innerWidth*.24);
+   const dy=(Math.random()-.5)*Math.min(180,innerHeight*.22);
+   el.style.setProperty('--x',x+'%');
+   el.style.setProperty('--y',y+'%');
+   el.style.setProperty('--dx',dx+'px');
+   el.style.setProperty('--dy',dy+'px');
+   el.style.setProperty('--size',(14+Math.random()*30)+'px');
+   el.style.setProperty('--duration',(9+Math.random()*19)+'s');
+   el.style.setProperty('--delay',(-Math.random()*24)+'s');
+   el.style.setProperty('--alpha',(0.10+Math.random()*.20).toFixed(2));
+   el.style.setProperty('--r1',(Math.random()*36-18)+'deg');
+   el.style.setProperty('--r2',(Math.random()*72-36)+'deg');
+   field.appendChild(el);
+ }
+})();
+
+</script>
+</body>
+</html>
